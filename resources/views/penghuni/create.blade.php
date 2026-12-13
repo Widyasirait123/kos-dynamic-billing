@@ -7,25 +7,25 @@
     <div class="card form-card">
 
         <div class="form-header">
+
             <h1>Tambah Penghuni</h1>
 
             <p class="text-muted">
                 Masukkan data penghuni baru dan pilih kamar yang akan ditempati.
             </p>
-        </div>
 
+        </div>
 
         <div class="form-info">
             Akun Penghuni akan dibuat otomatis dari data email dan password
             yang dimasukkan pada form ini.
         </div>
 
-
         <form action="{{ route('penghuni.store') }}" method="POST">
             @csrf
 
-
             <div class="form-group">
+
                 <label for="nama">
                     Nama Penghuni
                 </label>
@@ -38,10 +38,11 @@
                     placeholder="Masukkan nama penghuni"
                     required
                 >
+
             </div>
 
-
             <div class="form-group">
+
                 <label for="email">
                     Email
                 </label>
@@ -54,10 +55,11 @@
                     placeholder="Contoh: penghuni@email.com"
                     required
                 >
+
             </div>
 
-
             <div class="form-group">
+
                 <label for="no_hp">
                     No. HP
                 </label>
@@ -70,10 +72,11 @@
                     placeholder="Contoh: 081234567890"
                     required
                 >
+
             </div>
 
-
             <div class="form-group">
+
                 <label for="alamat">
                     Alamat
                 </label>
@@ -84,10 +87,11 @@
                     rows="3"
                     placeholder="Masukkan alamat penghuni"
                 >{{ old('alamat') }}</textarea>
+
             </div>
 
-
             <div class="form-group">
+
                 <label for="id_kamar">
                     Kamar
                 </label>
@@ -97,6 +101,7 @@
                     name="id_kamar"
                     required
                 >
+
                     <option value="">
                         -- Pilih Kamar --
                     </option>
@@ -113,9 +118,10 @@
                         </option>
 
                     @endforeach
-                </select>
-            </div>
 
+                </select>
+
+            </div>
 
             @if ($kamar->isEmpty())
 
@@ -127,8 +133,8 @@
 
             @endif
 
-
             <div class="form-group">
+
                 <label for="tanggal_masuk">
                     Tanggal Masuk
                 </label>
@@ -140,10 +146,11 @@
                     value="{{ old('tanggal_masuk') }}"
                     required
                 >
+
             </div>
 
-
             <div class="form-group">
+
                 <label for="password">
                     Password Akun Penghuni
                 </label>
@@ -160,10 +167,11 @@
                 <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
                     Password digunakan Penghuni untuk login ke sistem.
                 </p>
+
             </div>
 
-
             <div class="form-group">
+
                 <label for="password_confirmation">
                     Konfirmasi Password
                 </label>
@@ -176,8 +184,8 @@
                     placeholder="Masukkan kembali password"
                     required
                 >
-            </div>
 
+            </div>
 
             <div class="form-actions">
 

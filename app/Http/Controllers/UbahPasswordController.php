@@ -14,21 +14,22 @@ class UbahPasswordController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'password_lama' => 'required',
-            'password' => 'required|min:8|confirmed',
+        $validated = $request->validate([
+            'password_lama' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
         $user = $request->user();
 
-        if (!Hash::check($request->password_lama, $user->password)) {
+        if (!Hash::check($validated['password_lama'], $user->password)) {
             return back()->withErrors([
                 'password_lama' => 'Password lama tidak sesuai.',
             ]);
         }
 
-        $user->password = $request->password;
-        $user->save();
+        $user->update([
+            'password' => Hash::make($validated['password']),
+        ]);
 
         return back()->with(
             'success',

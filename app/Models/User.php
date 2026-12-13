@@ -16,6 +16,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'nama',
+        'nama_kos',
         'email',
         'no_hp',
         'password',
@@ -37,19 +38,11 @@ class User extends Authenticatable
 
     public function penghuni()
     {
-        return $this->hasOne(
-            Penghuni::class,
-            'id_user',
-            'id_user'
-        );
+        return $this->hasOne(Penghuni::class, 'id_user', 'id_user');
     }
 
     public function verifikasiPembayaran()
     {
-        return $this->hasMany(
-            VerifikasiPembayaran::class,
-            'id_user',
-            'id_user'
-        );
+        return $this->hasMany(VerifikasiPembayaran::class, 'id_user', 'id_user');
     }
 }

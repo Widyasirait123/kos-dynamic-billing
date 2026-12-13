@@ -15,7 +15,6 @@
 
     </div>
 
-
     <div class="card">
 
         @if ($pembayaran->isEmpty())
@@ -31,7 +30,6 @@
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>No</th>
                             <th>Nama Penghuni</th>
@@ -41,9 +39,7 @@
                             <th>Status</th>
                             <th>Aksi</th>
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
@@ -55,37 +51,26 @@
                                     {{ $loop->iteration }}
                                 </td>
 
-
                                 <td>
-                                    {{ $item->tagihan->penghuni->user->nama }}
+                                    {{ $item->tagihan?->penghuni?->user?->nama ?? '-' }}
                                 </td>
 
-
                                 <td>
-                                    {{ \Carbon\Carbon::parse(
-                                        $item->tagihan->periode
-                                    )
-                                    ->locale('id')
-                                    ->translatedFormat('F Y') }}
+                                    {{ $item->tagihan
+                                        ? \Carbon\Carbon::parse($item->tagihan->periode)
+                                            ->locale('id')
+                                            ->translatedFormat('F Y')
+                                        : '-' }}
                                 </td>
 
-
                                 <td>
-                                    {{ \Carbon\Carbon::parse(
-                                        $item->tanggal_pembayaran
-                                    )->format('d-m-Y H:i') }}
+                                    {{ \Carbon\Carbon::parse($item->tanggal_pembayaran)
+                                        ->format('d-m-Y H:i') }}
                                 </td>
 
-
                                 <td>
-                                    Rp {{ number_format(
-                                        $item->jumlah_bayar,
-                                        0,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    Rp {{ number_format($item->jumlah_bayar, 0, ',', '.') }}
                                 </td>
-
 
                                 <td>
 
@@ -117,14 +102,10 @@
 
                                 </td>
 
-
                                 <td>
 
                                     <a
-                                        href="{{ route(
-                                            'verifikasi-pembayaran.show',
-                                            $item->id_pembayaran
-                                        ) }}"
+                                        href="{{ route('verifikasi-pembayaran.show', $item->id_pembayaran) }}"
                                         class="btn"
                                     >
                                         Detail

@@ -15,7 +15,6 @@
 
     </div>
 
-
     <div class="card">
 
         @if ($tagihan->isEmpty())
@@ -31,7 +30,6 @@
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>No</th>
                             <th>Periode</th>
@@ -40,9 +38,7 @@
                             <th>Status</th>
                             <th>Aksi</th>
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
@@ -54,20 +50,16 @@
                                     {{ $loop->iteration }}
                                 </td>
 
-
                                 <td>
                                     {{ \Carbon\Carbon::parse($item->periode)
                                         ->locale('id')
                                         ->translatedFormat('F Y') }}
                                 </td>
 
-
                                 <td>
-                                    {{ \Carbon\Carbon::parse(
-                                        $item->tanggal_jatuh_tempo
-                                    )->format('d-m-Y') }}
+                                    {{ \Carbon\Carbon::parse($item->tanggal_jatuh_tempo)
+                                        ->format('d-m-Y') }}
                                 </td>
-
 
                                 <td>
                                     Rp {{ number_format(
@@ -77,7 +69,6 @@
                                         '.'
                                     ) }}
                                 </td>
-
 
                                 <td>
 
@@ -102,7 +93,6 @@
                                     @endif
 
                                 </td>
-
 
                                 <td>
 

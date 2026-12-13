@@ -16,23 +16,17 @@
             --primary: #2563eb;
             --primary-dark: #1d4ed8;
             --primary-soft: #eff6ff;
-
             --secondary: #64748b;
-
             --success: #16a34a;
             --success-soft: #dcfce7;
-
             --danger: #dc2626;
             --danger-dark: #b91c1c;
             --danger-soft: #fee2e2;
-
             --warning: #d97706;
             --warning-soft: #fef3c7;
-
             --dark: #0f172a;
             --text: #1e293b;
             --muted: #64748b;
-
             --border: #e2e8f0;
             --background: #f1f5f9;
             --white: #ffffff;
@@ -45,91 +39,66 @@
         body {
             margin: 0;
             min-height: 100vh;
-
             font-family: Arial, Helvetica, sans-serif;
-
             background: linear-gradient(
                 180deg,
                 #eef4ff 0,
                 #f8fafc 260px,
                 #f1f5f9 100%
             );
-
             color: var(--text);
         }
-
 
         /* NAVBAR */
 
         .navbar {
             position: relative;
             z-index: 1000;
-
             padding: 16px 14px;
-
-            background: linear-gradient(
-                135deg,
-                #1e3a8a,
-                #2563eb
-            );
-
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
             color: white;
-
             box-shadow: 0 3px 12px rgba(15, 23, 42, 0.15);
         }
 
         .navbar-content {
             width: 100%;
             margin: 0;
-
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-
-            box-sizing: border-box;
         }
 
         .navbar-left {
             display: flex;
             align-items: center;
             gap: 12px;
-
             min-height: 40px;
         }
 
         .navbar-title {
             margin: 0;
-
             font-size: 21px;
             font-weight: 700;
             line-height: 40px;
-
             color: white;
         }
 
         .menu-toggle {
             width: 40px;
             height: 40px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex: 0 0 40px;
-
             padding: 0;
             margin: 0;
-
             background: rgba(255, 255, 255, 0.15);
             color: white;
-
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 7px;
-
             font-size: 20px;
             line-height: 1;
-
             cursor: pointer;
         }
 
@@ -143,28 +112,20 @@
             display: flex;
             align-items: center;
             gap: 10px;
-
             padding: 8px 14px;
-
             background: rgba(255, 255, 255, 0.14);
-
             border-radius: 20px;
-
             font-size: 14px;
         }
 
         .role-badge {
             padding: 4px 9px;
-
             background: rgba(255, 255, 255, 0.20);
             color: white;
-
             border-radius: 12px;
-
             font-size: 12px;
             font-weight: 600;
         }
-
 
         /* LAYOUT */
 
@@ -173,30 +134,22 @@
             min-height: calc(100vh - 67px);
         }
 
-
         /* SIDEBAR */
 
         .sidebar {
             width: 240px;
             flex-shrink: 0;
-
             padding: 24px 14px;
-
             background: white;
-
             border-right: 1px solid var(--border);
-
             transition: 0.2s;
         }
 
         .sidebar-title {
             margin: 0 10px 14px;
-
             color: var(--muted);
-
             font-size: 12px;
             font-weight: 700;
-
             text-transform: uppercase;
         }
 
@@ -208,15 +161,10 @@
 
         .sidebar-link {
             display: block;
-
             padding: 11px 13px;
-
             color: #334155;
-
             border-radius: 8px;
-
             text-decoration: none;
-
             font-size: 14px;
             font-weight: 600;
         }
@@ -234,7 +182,6 @@
         .sidebar-logout {
             margin-top: 20px;
             padding-top: 20px;
-
             border-top: 1px solid var(--border);
         }
 
@@ -250,12 +197,9 @@
             width: 0;
             padding-left: 0;
             padding-right: 0;
-
             overflow: hidden;
-
             border-right: none;
         }
-
 
         /* OVERLAY */
 
@@ -263,36 +207,29 @@
             display: none;
         }
 
-
         /* CONTAINER */
 
         .main-content {
             width: calc(100% - 240px);
             flex: 1;
-
             min-width: 0;
         }
 
         .container {
             width: 100%;
             max-width: 1180px;
-
             margin: 32px auto;
             padding: 0 20px;
         }
-
 
         /* CARD */
 
         .card {
             padding: 25px;
             margin-bottom: 22px;
-
             background: var(--white);
-
             border: 1px solid var(--border);
             border-radius: 14px;
-
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
         }
 
@@ -305,9 +242,7 @@
             color: #1e3a8a;
         }
 
-        h1,
-        h2,
-        h3 {
+        h1, h2, h3 {
             margin-top: 0;
         }
 
@@ -328,7 +263,6 @@
             line-height: 1.6;
         }
 
-
         /* DASHBOARD MENU */
 
         .menu-grid {
@@ -339,33 +273,21 @@
 
         .menu-card {
             display: block;
-
             min-height: 105px;
             padding: 22px;
-
-            background: linear-gradient(
-                145deg,
-                #ffffff,
-                #f8fbff
-            );
-
+            background: linear-gradient(145deg, #ffffff, #f8fbff);
             border: 1px solid #dbeafe;
             border-left: 5px solid var(--primary);
             border-radius: 13px;
-
             text-decoration: none;
             color: var(--text);
-
             box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
-
             transition: 0.2s;
         }
 
         .menu-card:hover {
             transform: translateY(-4px);
-
             border-color: #93c5fd;
-
             box-shadow: 0 10px 24px rgba(37, 99, 235, 0.13);
         }
 
@@ -373,31 +295,24 @@
             color: #1d4ed8;
         }
 
-
         /* TABLE */
 
         .table-responsive {
             width: 100%;
             overflow-x: auto;
-
             border: 1px solid var(--border);
             border-radius: 10px;
         }
 
         table {
             width: 100%;
-
             border-collapse: collapse;
-
             background: white;
         }
 
-        th,
-        td {
+        th, td {
             padding: 13px 14px;
-
             border-bottom: 1px solid var(--border);
-
             text-align: left;
             white-space: nowrap;
             vertical-align: middle;
@@ -406,7 +321,6 @@
         th {
             background: #eff6ff;
             color: #1e3a8a;
-
             font-size: 14px;
             font-weight: 700;
         }
@@ -428,12 +342,10 @@
             color: #1e3a8a;
         }
 
-
         /* FORM */
 
         .form-card {
             max-width: 750px;
-
             margin-left: auto;
             margin-right: auto;
         }
@@ -441,7 +353,6 @@
         .form-header {
             padding-bottom: 18px;
             margin-bottom: 22px;
-
             border-bottom: 1px solid var(--border);
         }
 
@@ -460,57 +371,39 @@
         .form-info {
             padding: 12px 14px;
             margin-bottom: 22px;
-
             background: var(--primary-soft);
             color: #1e40af;
-
             border-left: 4px solid var(--primary);
             border-radius: 8px;
-
             font-size: 14px;
             line-height: 1.5;
         }
 
         label {
             display: inline-block;
-
             margin-bottom: 2px;
-
             color: #334155;
-
             font-size: 14px;
             font-weight: 600;
         }
 
-        input,
-        select,
-        textarea {
+        input, select, textarea {
             width: 100%;
-
             padding: 11px 13px;
-
             margin-top: 6px;
             margin-bottom: 16px;
-
             background: white;
             color: var(--text);
-
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-
             font-family: inherit;
             font-size: 14px;
-
             outline: none;
-
             transition: 0.2s;
         }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
+        input:focus, select:focus, textarea:focus {
             border-color: #60a5fa;
-
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
@@ -532,46 +425,32 @@
             display: flex;
             align-items: center;
             gap: 10px;
-
             padding-top: 20px;
             margin-top: 8px;
-
             border-top: 1px solid var(--border);
         }
 
-
         /* BUTTON */
 
-        button,
-        .btn {
+        button, .btn {
             display: inline-block;
-
             padding: 10px 17px;
-
             background: var(--primary);
             color: white;
-
             border: none;
             border-radius: 8px;
-
             text-decoration: none;
             text-align: center;
-
             font-family: inherit;
             font-size: 14px;
             font-weight: 600;
-
             cursor: pointer;
-
             transition: 0.2s;
         }
 
-        button:hover,
-        .btn:hover {
+        button:hover, .btn:hover {
             background: var(--primary-dark);
-
             transform: translateY(-1px);
-
             box-shadow: 0 4px 10px rgba(37, 99, 235, 0.20);
         }
 
@@ -602,16 +481,13 @@
             margin: 0;
         }
 
-
         /* ALERT */
 
         .alert-success {
             padding: 14px 16px;
             margin-bottom: 18px;
-
             background: var(--success-soft);
             color: #166534;
-
             border: 1px solid #86efac;
             border-left: 5px solid var(--success);
             border-radius: 9px;
@@ -620,19 +496,18 @@
         .alert-error {
             padding: 14px 16px;
             margin-bottom: 18px;
-
             background: var(--danger-soft);
             color: #991b1b;
-
             border: 1px solid #fecaca;
             border-left: 5px solid var(--danger);
             border-radius: 9px;
         }
 
         .alert-error ul {
+            margin-top: 8px;
             margin-bottom: 0;
+            padding-left: 20px;
         }
-
 
         /* TEXT */
 
@@ -644,16 +519,12 @@
             color: var(--primary);
         }
 
-
         /* BADGE */
 
         .badge {
             display: inline-block;
-
             padding: 5px 10px;
-
             border-radius: 20px;
-
             font-size: 12px;
             font-weight: 700;
         }
@@ -683,7 +554,6 @@
             color: #475569;
         }
 
-
         /* RESPONSIVE */
 
         .table-responsive::-webkit-scrollbar {
@@ -696,7 +566,6 @@
         }
 
         @media (max-width: 900px) {
-
             .menu-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -727,17 +596,12 @@
 
             .sidebar {
                 position: fixed;
-
-                top: 61px;
+                top: 68px;
                 left: -250px;
                 bottom: 0;
-
                 width: 240px;
-
                 z-index: 900;
-
                 overflow-y: auto;
-
                 box-shadow: 5px 0 15px rgba(15, 23, 42, 0.12);
             }
 
@@ -752,16 +616,12 @@
 
             .sidebar-overlay.show {
                 display: block;
-
                 position: fixed;
-
-                top: 61px;
+                top: 68px;
                 left: 0;
                 right: 0;
                 bottom: 0;
-
                 background: rgba(15, 23, 42, 0.45);
-
                 z-index: 800;
             }
 
@@ -791,8 +651,7 @@
                 font-size: 19px;
             }
 
-            th,
-            td {
+            th, td {
                 padding: 11px;
                 font-size: 13px;
             }
@@ -850,13 +709,26 @@
 
 <body>
 
+    @php
+        $halamanAuth = request()->routeIs(
+            'login',
+            'register',
+            'password.request',
+            'password.reset'
+        );
+
+        $gunakanLayoutDashboard = auth()->check() && !$halamanAuth;
+    @endphp
+
+    {{-- NAVBAR --}}
+
     <nav class="navbar">
 
         <div class="navbar-content">
 
             <div class="navbar-left">
 
-                @auth
+                @if ($gunakanLayoutDashboard)
 
                     <button
                         type="button"
@@ -867,7 +739,7 @@
                         ☰
                     </button>
 
-                @endauth
+                @endif
 
                 <h1 class="navbar-title">
                     Sistem Informasi Rumah Kos
@@ -875,31 +747,38 @@
 
             </div>
 
-
-            @auth
+            @if ($gunakanLayoutDashboard)
 
                 <div class="navbar-user">
-
-                    <span>
-                        {{ auth()->user()->nama }}
-                    </span>
 
                     <span class="role-badge">
                         {{ auth()->user()->role }}
                     </span>
 
+                    <span>
+                        @if (auth()->user()->role === 'Pemilik Kos')
+                            {{ auth()->user()->nama_kos }}
+                        @else
+                            {{ auth()->user()->nama }}
+                        @endif
+                    </span>
+
                 </div>
 
-            @endauth
+            @endif
 
         </div>
 
     </nav>
 
 
-    @auth
+    {{-- HALAMAN DASHBOARD --}}
+
+    @if ($gunakanLayoutDashboard)
 
         <div class="app-layout">
+
+            {{-- SIDEBAR --}}
 
             <aside class="sidebar" id="sidebar">
 
@@ -909,7 +788,7 @@
 
                 <div class="sidebar-menu">
 
-                    @if (auth()->user()->role == 'Pemilik Kos')
+                    @if (auth()->user()->role === 'Pemilik Kos')
 
                         <a
                             href="{{ route('dashboard') }}"
@@ -960,14 +839,20 @@
                             Laporan
                         </a>
 
-
-                    @elseif (auth()->user()->role == 'Penghuni')
+                    @elseif (auth()->user()->role === 'Penghuni')
 
                         <a
                             href="{{ route('penghuni.dashboard') }}"
                             class="sidebar-link {{ request()->routeIs('penghuni.dashboard') ? 'active' : '' }}"
                         >
                             Dashboard
+                        </a>
+
+                        <a
+                            href="{{ route('penghuni.tagihan.index') }}"
+                            class="sidebar-link {{ request()->routeIs('penghuni.tagihan.*') ? 'active' : '' }}"
+                        >
+                            Tagihan
                         </a>
 
                         <a
@@ -988,6 +873,8 @@
 
                 </div>
 
+                {{-- LOGOUT --}}
+
                 <div class="sidebar-logout">
 
                     <form action="{{ route('logout') }}" method="POST">
@@ -996,13 +883,14 @@
                         <button type="submit" class="btn-danger">
                             Logout
                         </button>
-
                     </form>
 
                 </div>
 
             </aside>
 
+
+            {{-- OVERLAY SIDEBAR --}}
 
             <div
                 class="sidebar-overlay"
@@ -1011,43 +899,39 @@
             ></div>
 
 
+            {{-- KONTEN UTAMA --}}
+
             <main class="main-content">
 
                 <div class="container">
 
                     @if (session('success'))
-
                         <div class="alert-success">
                             {{ session('success') }}
                         </div>
-
                     @endif
 
+                    @if (session('error'))
+                        <div class="alert-error">
+                            {{ session('error') }}
+                        </div>
+                    @endif
 
                     @if ($errors->any())
 
                         <div class="alert-error">
 
-                            <strong>
-                                Terjadi kesalahan:
-                            </strong>
+                            <strong>Terjadi kesalahan:</strong>
 
                             <ul>
-
                                 @foreach ($errors->all() as $error)
-
-                                    <li>
-                                        {{ $error }}
-                                    </li>
-
+                                    <li>{{ $error }}</li>
                                 @endforeach
-
                             </ul>
 
                         </div>
 
                     @endif
-
 
                     @yield('content')
 
@@ -1057,56 +941,58 @@
 
         </div>
 
-
     @else
+
+        {{-- HALAMAN LOGIN DAN REGISTRASI --}}
 
         <main class="container">
 
             @if (session('success'))
-
                 <div class="alert-success">
                     {{ session('success') }}
                 </div>
-
             @endif
 
+            @if (session('error'))
+                <div class="alert-error">
+                    {{ session('error') }}
+                </div>
+            @endif
 
             @if ($errors->any())
 
                 <div class="alert-error">
 
-                    <strong>
-                        Terjadi kesalahan:
-                    </strong>
+                    <strong>Terjadi kesalahan:</strong>
 
                     <ul>
-
                         @foreach ($errors->all() as $error)
-
-                            <li>
-                                {{ $error }}
-                            </li>
-
+                            <li>{{ $error }}</li>
                         @endforeach
-
                     </ul>
 
                 </div>
 
             @endif
 
-
             @yield('content')
 
         </main>
 
-    @endauth
+    @endif
 
+
+    {{-- JAVASCRIPT SIDEBAR --}}
 
     <script>
         function toggleSidebar() {
+
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
+
+            if (!sidebar || !overlay) {
+                return;
+            }
 
             if (window.innerWidth <= 768) {
 
@@ -1122,6 +1008,7 @@
 
 
         function closeSidebar() {
+
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
 
@@ -1131,15 +1018,16 @@
 
             sidebar.classList.remove('show');
             overlay.classList.remove('show');
+
         }
 
 
         window.addEventListener('resize', function () {
 
-            if (window.innerWidth > 768) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
 
-                const sidebar = document.getElementById('sidebar');
-                const overlay = document.getElementById('sidebarOverlay');
+            if (window.innerWidth > 768) {
 
                 if (sidebar) {
                     sidebar.classList.remove('show');
@@ -1148,12 +1036,13 @@
                 if (overlay) {
                     overlay.classList.remove('show');
                 }
+
             }
+
         });
     </script>
 
     @stack('scripts')
 
 </body>
-
 </html>

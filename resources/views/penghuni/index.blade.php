@@ -12,26 +12,25 @@
             Kelola data penghuni, akun, kamar, dan status tinggal.
         </p>
 
-        @if (session('error'))
-            <div class="alert-error">
-                {{ session('error') }}
-            </div>
-        @endif
-
         <div class="actions">
 
-            <a href="{{ route('penghuni.create') }}" class="btn">
+            <a
+                href="{{ route('penghuni.create') }}"
+                class="btn"
+            >
                 + Tambah Penghuni
             </a>
 
-            <a href="{{ route('dashboard') }}" class="btn btn-secondary">
+            <a
+                href="{{ route('dashboard') }}"
+                class="btn btn-secondary"
+            >
                 Kembali ke Dashboard
             </a>
 
         </div>
 
     </div>
-
 
     <div class="card">
 
@@ -48,6 +47,7 @@
                 <table>
 
                     <thead>
+
                         <tr>
                             <th>No</th>
                             <th>Nama</th>
@@ -58,6 +58,7 @@
                             <th>Status Akun</th>
                             <th>Aksi</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
@@ -77,25 +78,24 @@
                                 </td>
 
                                 <td>
-                                    {{ $item->user->nama ?? '-' }}
+                                    {{ $item->user?->nama ?? '-' }}
                                 </td>
 
                                 <td>
-                                    {{ $item->user->email ?? '-' }}
+                                    {{ $item->user?->email ?? '-' }}
                                 </td>
 
                                 <td>
-                                    {{ $item->user->no_hp ?? '-' }}
+                                    {{ $item->user?->no_hp ?? '-' }}
                                 </td>
 
                                 <td>
                                     {{ $hunianAktif?->kamar?->nomor_kamar ?? '-' }}
                                 </td>
 
-
                                 <td>
 
-                                    @if ($item->status_tinggal == 'Aktif')
+                                    @if ($item->status_tinggal === 'Aktif')
 
                                         <span class="badge badge-success">
                                             Aktif
@@ -111,16 +111,15 @@
 
                                 </td>
 
-
                                 <td>
 
-                                    @if (($item->user->status_akun ?? '') == 'Aktif')
+                                    @if ($item->user?->status_akun === 'Aktif')
 
                                         <span class="badge badge-success">
                                             Aktif
                                         </span>
 
-                                    @elseif (($item->user->status_akun ?? '') == 'Tidak Aktif')
+                                    @elseif ($item->user?->status_akun === 'Tidak Aktif')
 
                                         <span class="badge badge-danger">
                                             Tidak Aktif
@@ -135,7 +134,6 @@
                                     @endif
 
                                 </td>
-
 
                                 <td>
 

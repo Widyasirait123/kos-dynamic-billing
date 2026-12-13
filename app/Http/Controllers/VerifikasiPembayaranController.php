@@ -12,42 +12,32 @@ class VerifikasiPembayaranController extends Controller
 {
     public function index()
     {
-        $pembayaran = Pembayaran::with([
-            'tagihan.penghuni.user'
-        ])
+        $pembayaran = Pembayaran::with('tagihan.penghuni.user')
             ->orderBy('tanggal_pembayaran', 'desc')
             ->get();
 
-        return view(
-            'verifikasi-pembayaran.index',
-            compact('pembayaran')
-        );
+        return view('verifikasi-pembayaran.index', compact('pembayaran'));
     }
 
     public function show(Pembayaran $pembayaran)
     {
         $pembayaran->load([
             'tagihan.penghuni.user',
-            'verifikasiPembayaran'
+            'verifikasiPembayaran',
         ]);
 
-        return view(
-            'verifikasi-pembayaran.show',
-            compact('pembayaran')
-        );
+        return view('verifikasi-pembayaran.show', compact('pembayaran'));
     }
 
     public function terima(Pembayaran $pembayaran)
     {
         if ($pembayaran->status_pembayaran !== 'Menunggu Verifikasi') {
             return back()->withErrors([
-                'verifikasi' =>
-                    'Pembayaran ini sudah pernah diverifikasi.'
+                'verifikasi' => 'Pembayaran ini sudah pernah diverifikasi.',
             ]);
         }
 
         DB::transaction(function () use ($pembayaran) {
-
             VerifikasiPembayaran::create([
                 'id_pembayaran' => $pembayaran->id_pembayaran,
                 'id_user' => Auth::id(),
@@ -67,35 +57,22 @@ class VerifikasiPembayaranController extends Controller
 
         return redirect()
             ->route('verifikasi-pembayaran.index')
-            ->with(
-                'success',
-                'Pembayaran berhasil diterima.'
-            );
+            ->with('success', 'Pembayaran berhasil diterima.');
     }
 
-    public function tolak(
-        Request $request,
-        Pembayaran $pembayaran
-    ) {
+    public function tolak(Request $request, Pembayaran $pembayaran)
+    {
         if ($pembayaran->status_pembayaran !== 'Menunggu Verifikasi') {
             return back()->withErrors([
-                'verifikasi' =>
-                    'Pembayaran ini sudah pernah diverifikasi.'
+                'verifikasi' => 'Pembayaran ini sudah pernah diverifikasi.',
             ]);
         }
 
         $validated = $request->validate([
-            'catatan' => [
-                'required',
-                'string',
-                'max:500',
-            ],
+            'catatan' => ['required', 'string', 'max:500'],
         ]);
 
-        DB::transaction(function () use (
-            $pembayaran,
-            $validated
-        ) {
+        DB::transaction(function () use ($pembayaran, $validated) {
             VerifikasiPembayaran::create([
                 'id_pembayaran' => $pembayaran->id_pembayaran,
                 'id_user' => Auth::id(),

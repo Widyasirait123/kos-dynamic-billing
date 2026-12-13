@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tagihan;
 use App\Models\Pembayaran;
+use App\Models\Tagihan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,9 +11,7 @@ class PembayaranController extends Controller
 {
     public function store(Request $request, Tagihan $tagihan)
     {
-        $user = Auth::user();
-
-        $penghuni = $user->penghuni;
+        $penghuni = Auth::user()->penghuni;
 
         if (!$penghuni) {
             abort(403, 'Data penghuni tidak ditemukan.');
@@ -38,8 +36,7 @@ class PembayaranController extends Controller
 
         if ($pembayaranMenunggu) {
             return back()->withErrors([
-                'pembayaran' =>
-                    'Bukti pembayaran sebelumnya masih menunggu verifikasi.',
+                'pembayaran' => 'Bukti pembayaran sebelumnya masih menunggu verifikasi.',
             ]);
         }
 

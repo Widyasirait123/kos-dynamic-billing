@@ -11,7 +11,6 @@
             ->first();
     @endphp
 
-
     <div class="card">
 
         <div class="form-header">
@@ -25,38 +24,6 @@
 
         </div>
 
-
-        @if (session('success'))
-            <div class="alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-
-        @if (session('error'))
-            <div class="alert-error">
-                {{ session('error') }}
-            </div>
-        @endif
-
-
-        @if ($errors->any())
-
-            <div class="alert-error">
-
-                <ul style="margin: 0; padding-left: 20px;">
-
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-
-                </ul>
-
-            </div>
-
-        @endif
-
-
         <div class="table-responsive">
 
             <table>
@@ -65,16 +32,13 @@
 
                     <tr>
                         <th>Nama Penghuni</th>
-
                         <td>
-                            {{ $tagihan->penghuni->user->nama }}
+                            {{ $tagihan->penghuni?->user?->nama ?? '-' }}
                         </td>
                     </tr>
 
-
                     <tr>
                         <th>Periode</th>
-
                         <td>
                             {{ \Carbon\Carbon::parse($tagihan->periode)
                                 ->locale('id')
@@ -82,32 +46,24 @@
                         </td>
                     </tr>
 
-
                     <tr>
                         <th>Tanggal Tagihan</th>
-
                         <td>
-                            {{ \Carbon\Carbon::parse(
-                                $tagihan->tanggal_tagihan
-                            )->format('d-m-Y') }}
+                            {{ \Carbon\Carbon::parse($tagihan->tanggal_tagihan)
+                                ->format('d-m-Y') }}
                         </td>
                     </tr>
-
 
                     <tr>
                         <th>Jatuh Tempo</th>
-
                         <td>
-                            {{ \Carbon\Carbon::parse(
-                                $tagihan->tanggal_jatuh_tempo
-                            )->format('d-m-Y') }}
+                            {{ \Carbon\Carbon::parse($tagihan->tanggal_jatuh_tempo)
+                                ->format('d-m-Y') }}
                         </td>
                     </tr>
 
-
                     <tr>
                         <th>Status Tagihan</th>
-
                         <td>
 
                             @if ($tagihan->status_tagihan === 'Lunas')
@@ -141,7 +97,6 @@
 
     </div>
 
-
     <div class="card">
 
         <h2>Rincian Dynamic Billing</h2>
@@ -151,22 +106,18 @@
             perhitungan tagihan pada periode ini.
         </p>
 
-
         <div class="table-responsive">
 
             <table>
 
                 <thead>
-
                     <tr>
                         <th>No</th>
                         <th>Komponen Biaya</th>
                         <th>Jenis Biaya</th>
                         <th>Nominal</th>
                     </tr>
-
                 </thead>
-
 
                 <tbody>
 
@@ -178,21 +129,19 @@
                                 {{ $loop->iteration }}
                             </td>
 
-
                             <td>
-                                {{ $detail->komponenBiaya->nama_komponen }}
+                                {{ $detail->komponenBiaya?->nama_komponen ?? '-' }}
                             </td>
 
-
                             <td>
 
-                                @if ($detail->komponenBiaya->jenis_biaya === 'Tetap')
+                                @if ($detail->komponenBiaya?->jenis_biaya === 'Tetap')
 
                                     <span class="badge badge-primary">
                                         Tetap
                                     </span>
 
-                                @elseif ($detail->komponenBiaya->jenis_biaya === 'Berubah')
+                                @elseif ($detail->komponenBiaya?->jenis_biaya === 'Berubah')
 
                                     <span class="badge badge-warning">
                                         Berubah
@@ -208,7 +157,6 @@
 
                             </td>
 
-
                             <td>
                                 Rp {{ number_format(
                                     $detail->nominal,
@@ -223,17 +171,14 @@
                     @empty
 
                         <tr>
-
                             <td colspan="4" class="text-muted">
                                 Rincian tagihan belum tersedia.
                             </td>
-
                         </tr>
 
                     @endforelse
 
                 </tbody>
-
 
                 <tfoot>
 
@@ -262,7 +207,6 @@
 
     </div>
 
-
     <div class="card">
 
         <h2>Pembayaran</h2>
@@ -270,7 +214,6 @@
         <p class="text-muted">
             Informasi pembayaran terakhir untuk tagihan ini.
         </p>
-
 
         @if ($pembayaranTerakhir)
 
@@ -281,9 +224,7 @@
                     <tbody>
 
                         <tr>
-
                             <th>Status Pembayaran</th>
-
                             <td>
 
                                 @if ($pembayaranTerakhir->status_pembayaran === 'Lunas')
@@ -313,27 +254,19 @@
                                 @endif
 
                             </td>
-
                         </tr>
 
-
                         <tr>
-
                             <th>Tanggal Upload</th>
-
                             <td>
                                 {{ \Carbon\Carbon::parse(
                                     $pembayaranTerakhir->tanggal_pembayaran
                                 )->format('d-m-Y H:i') }}
                             </td>
-
                         </tr>
 
-
                         <tr>
-
                             <th>Jumlah Bayar</th>
-
                             <td>
                                 Rp {{ number_format(
                                     $pembayaranTerakhir->jumlah_bayar,
@@ -342,20 +275,15 @@
                                     '.'
                                 ) }}
                             </td>
-
                         </tr>
 
-
                         <tr>
-
                             <th>Bukti Pembayaran</th>
-
                             <td>
 
                                 <a
                                     href="{{ asset(
-                                        'storage/' .
-                                        $pembayaranTerakhir->bukti_pembayaran
+                                        'storage/' . $pembayaranTerakhir->bukti_pembayaran
                                     ) }}"
                                     target="_blank"
                                     class="btn"
@@ -364,7 +292,6 @@
                                 </a>
 
                             </td>
-
                         </tr>
 
                     </tbody>
@@ -372,6 +299,27 @@
                 </table>
 
             </div>
+
+            @if (
+                $pembayaranTerakhir->verifikasiPembayaran &&
+                $pembayaranTerakhir->verifikasiPembayaran->catatan
+            )
+
+                @if ($pembayaranTerakhir->status_pembayaran === 'Ditolak')
+
+                    <div class="alert-error" style="margin-top: 18px;">
+
+                        <strong>Catatan Penolakan:</strong>
+
+                        <p style="margin-bottom: 0;">
+                            {{ $pembayaranTerakhir->verifikasiPembayaran->catatan }}
+                        </p>
+
+                    </div>
+
+                @endif
+
+            @endif
 
         @else
 
@@ -382,7 +330,6 @@
         @endif
 
     </div>
-
 
     @if ($tagihan->status_tagihan !== 'Lunas')
 
@@ -399,7 +346,6 @@
                     Unggah bukti pembayaran untuk tagihan ini.
                 </p>
 
-
                 @if (
                     $pembayaranTerakhir &&
                     $pembayaranTerakhir->status_pembayaran === 'Ditolak'
@@ -413,26 +359,19 @@
 
                         @if (
                             $pembayaranTerakhir->verifikasiPembayaran &&
-                            $pembayaranTerakhir
-                                ->verifikasiPembayaran
-                                ->catatan
+                            $pembayaranTerakhir->verifikasiPembayaran->catatan
                         )
 
-                            <div style="margin-top: 7px;">
-
+                            <p style="margin-bottom: 0;">
                                 Catatan:
-                                {{ $pembayaranTerakhir
-                                    ->verifikasiPembayaran
-                                    ->catatan }}
-
-                            </div>
+                                {{ $pembayaranTerakhir->verifikasiPembayaran->catatan }}
+                            </p>
 
                         @endif
 
                     </div>
 
                 @endif
-
 
                 <form
                     action="{{ route(
@@ -443,7 +382,6 @@
                     enctype="multipart/form-data"
                 >
                     @csrf
-
 
                     <div class="form-group">
 
@@ -466,7 +404,6 @@
 
                     </div>
 
-
                     <div class="form-actions">
 
                         <button type="submit">
@@ -479,10 +416,8 @@
 
             </div>
 
-
         @elseif (
-            $pembayaranTerakhir->status_pembayaran ===
-            'Menunggu Verifikasi'
+            $pembayaranTerakhir->status_pembayaran === 'Menunggu Verifikasi'
         )
 
             <div class="card">
@@ -498,11 +433,10 @@
 
     @endif
 
-
     <div class="form-actions">
 
         <a
-            href="{{ route('penghuni.dashboard') }}"
+            href="{{ route('penghuni.tagihan.index') }}"
             class="btn btn-secondary"
         >
             Kembali

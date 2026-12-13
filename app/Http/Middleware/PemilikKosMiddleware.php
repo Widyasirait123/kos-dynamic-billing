@@ -8,22 +8,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PemilikKosMiddleware
 {
-    public function handle(
-        Request $request,
-        Closure $next
-    ): Response {
+    public function handle(Request $request, Closure $next): Response
+    {
         if (!$request->user()) {
             return redirect()->route('login');
         }
 
-        if (
-            $request->user()->role !== 'Pemilik Kos' ||
-            $request->user()->status_akun !== 'Aktif'
-        ) {
-            abort(
-                403,
-                'Anda tidak memiliki akses ke halaman Pemilik Kos.'
-            );
+        $user = $request->user();
+
+        if ($user->role !== 'Pemilik Kos' || $user->status_akun !== 'Aktif') {
+            abort(403, 'Anda tidak memiliki akses ke halaman Pemilik Kos.');
         }
 
         return $next($request);

@@ -17,7 +17,6 @@
 
         </div>
 
-
         <div class="table-responsive">
 
             <table>
@@ -28,50 +27,40 @@
                         <th>Nama Penghuni</th>
 
                         <td>
-                            {{ $pembayaran->tagihan->penghuni->user->nama }}
+                            {{ $pembayaran->tagihan?->penghuni?->user?->nama ?? '-' }}
                         </td>
                     </tr>
-
 
                     <tr>
                         <th>Periode</th>
 
                         <td>
-                            {{ \Carbon\Carbon::parse(
-                                $pembayaran->tagihan->periode
-                            )
-                            ->locale('id')
-                            ->translatedFormat('F Y') }}
+                            {{ $pembayaran->tagihan
+                                ? \Carbon\Carbon::parse($pembayaran->tagihan->periode)
+                                    ->locale('id')
+                                    ->translatedFormat('F Y')
+                                : '-' }}
                         </td>
                     </tr>
-
 
                     <tr>
                         <th>Jumlah Bayar</th>
 
                         <td>
                             <strong>
-                                Rp {{ number_format(
-                                    $pembayaran->jumlah_bayar,
-                                    0,
-                                    ',',
-                                    '.'
-                                ) }}
+                                Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}
                             </strong>
                         </td>
                     </tr>
-
 
                     <tr>
                         <th>Tanggal Pembayaran</th>
 
                         <td>
-                            {{ \Carbon\Carbon::parse(
-                                $pembayaran->tanggal_pembayaran
-                            )->format('d-m-Y H:i') }}
+                            {{ \Carbon\Carbon::parse($pembayaran->tanggal_pembayaran)
+                                ->format('d-m-Y H:i') }}
                         </td>
                     </tr>
-
 
                     <tr>
                         <th>Status Pembayaran</th>
@@ -107,18 +96,15 @@
                         </td>
                     </tr>
 
-
                     <tr>
                         <th>Bukti Pembayaran</th>
 
                         <td>
 
                             <a
-                                href="{{ asset(
-                                    'storage/' .
-                                    $pembayaran->bukti_pembayaran
-                                ) }}"
+                                href="{{ asset('storage/' . $pembayaran->bukti_pembayaran) }}"
                                 target="_blank"
+                                rel="noopener noreferrer"
                                 class="btn"
                             >
                                 Lihat Bukti Pembayaran
@@ -135,7 +121,6 @@
 
     </div>
 
-
     @if ($pembayaran->status_pembayaran === 'Menunggu Verifikasi')
 
         <div class="card">
@@ -146,7 +131,6 @@
                 Pastikan jumlah dan bukti pembayaran telah
                 diperiksa sebelum melakukan verifikasi.
             </p>
-
 
             <div class="form-info">
 
@@ -159,12 +143,8 @@
 
             </div>
 
-
             <form
-                action="{{ route(
-                    'verifikasi-pembayaran.terima',
-                    $pembayaran->id_pembayaran
-                ) }}"
+                action="{{ route('verifikasi-pembayaran.terima', $pembayaran->id_pembayaran) }}"
                 method="POST"
             >
 
@@ -182,7 +162,6 @@
 
         </div>
 
-
         <div class="card">
 
             <div class="form-header">
@@ -196,17 +175,12 @@
 
             </div>
 
-
             <form
-                action="{{ route(
-                    'verifikasi-pembayaran.tolak',
-                    $pembayaran->id_pembayaran
-                ) }}"
+                action="{{ route('verifikasi-pembayaran.tolak', $pembayaran->id_pembayaran) }}"
                 method="POST"
             >
 
                 @csrf
-
 
                 <div class="form-group">
 
@@ -224,13 +198,9 @@
 
                 </div>
 
-
                 <div class="form-actions">
 
-                    <button
-                        type="submit"
-                        class="btn-danger"
-                    >
+                    <button type="submit" class="btn-danger">
                         Tolak Pembayaran
                     </button>
 
@@ -239,7 +209,6 @@
             </form>
 
         </div>
-
 
     @else
 
@@ -252,7 +221,6 @@
                 Pemilik Kos.
             </p>
 
-
             @if ($pembayaran->verifikasiPembayaran)
 
                 <div class="table-responsive">
@@ -262,26 +230,17 @@
                         <tbody>
 
                             <tr>
-
                                 <th>Status Verifikasi</th>
 
                                 <td>
 
-                                    @if (
-                                        $pembayaran
-                                            ->verifikasiPembayaran
-                                            ->status_verifikasi === 'Diterima'
-                                    )
+                                    @if ($pembayaran->verifikasiPembayaran->status_verifikasi === 'Diterima')
 
                                         <span class="badge badge-success">
                                             Diterima
                                         </span>
 
-                                    @elseif (
-                                        $pembayaran
-                                            ->verifikasiPembayaran
-                                            ->status_verifikasi === 'Ditolak'
-                                    )
+                                    @elseif ($pembayaran->verifikasiPembayaran->status_verifikasi === 'Ditolak')
 
                                         <span class="badge badge-danger">
                                             Ditolak
@@ -290,45 +249,31 @@
                                     @else
 
                                         <span class="badge badge-secondary">
-                                            {{ $pembayaran
-                                                ->verifikasiPembayaran
-                                                ->status_verifikasi }}
+                                            {{ $pembayaran->verifikasiPembayaran->status_verifikasi }}
                                         </span>
 
                                     @endif
 
                                 </td>
-
                             </tr>
 
-
                             <tr>
-
                                 <th>Tanggal Verifikasi</th>
 
                                 <td>
-                                    {{ \Carbon\Carbon::parse(
-                                        $pembayaran
-                                            ->verifikasiPembayaran
-                                            ->tanggal_verifikasi
-                                    )->format('d-m-Y H:i') }}
+                                    {{ \Carbon\Carbon::parse($pembayaran->verifikasiPembayaran->tanggal_verifikasi)
+                                        ->format('d-m-Y H:i') }}
                                 </td>
-
                             </tr>
-
 
                             @if ($pembayaran->verifikasiPembayaran->catatan)
 
                                 <tr>
-
                                     <th>Catatan</th>
 
                                     <td>
-                                        {{ $pembayaran
-                                            ->verifikasiPembayaran
-                                            ->catatan }}
+                                        {{ $pembayaran->verifikasiPembayaran->catatan }}
                                     </td>
-
                                 </tr>
 
                             @endif
@@ -339,23 +284,14 @@
 
                 </div>
 
+                @if ($pembayaran->verifikasiPembayaran->status_verifikasi === 'Diterima')
 
-                @if (
-                    $pembayaran
-                        ->verifikasiPembayaran
-                        ->status_verifikasi === 'Diterima'
-                )
-
-                    <div
-                        class="alert-success"
-                        style="margin-top: 20px;"
-                    >
+                    <div class="alert-success" style="margin-top: 20px;">
                         Pembayaran telah diterima dan status
                         tagihan telah menjadi Lunas.
                     </div>
 
                 @endif
-
 
             @else
 
@@ -369,7 +305,6 @@
 
     @endif
 
-
     <div class="actions">
 
         <a
@@ -381,4 +316,4 @@
 
     </div>
 
-@endsection
+@endsectio

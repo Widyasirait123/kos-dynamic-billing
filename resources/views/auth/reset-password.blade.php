@@ -4,89 +4,83 @@
 
 @section('content')
 
-    <div class="card" style="max-width: 500px; margin: 40px auto;">
+<div class="card" style="max-width: 500px; margin: 40px auto;">
 
-        <h1>Reset Password</h1>
+    <h1>Reset Password</h1>
 
-        <p class="text-muted">
-            Masukkan password baru untuk akun Anda.
-        </p>
+    <p class="text-muted">
+        Masukkan password baru untuk akun Anda.
+    </p>
 
-        @if ($errors->any())
-            <div class="alert-error">
-                <ul style="margin: 0; padding-left: 20px;">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    @if ($errors->any())
+        <div class="alert-error">
+            <ul style="margin: 0; padding-left: 20px;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        <form action="{{ route('password.update') }}" method="POST">
+    <form action="{{ route('password.update') }}" method="POST">
+        @csrf
 
-            @csrf
+        <input
+            type="hidden"
+            name="token"
+            value="{{ $token }}"
+        >
+
+        <div class="form-group">
+            <label for="email">Email</label>
 
             <input
-                type="hidden"
-                name="token"
-                value="{{ $token }}"
+                type="email"
+                id="email"
+                name="email"
+                value="{{ old('email', $email) }}"
+                required
+                readonly
             >
+        </div>
 
-            <div class="form-group">
-                <label for="email">
-                    Email
-                </label>
+        <div class="form-group">
+            <label for="password">Password Baru</label>
 
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email', $email) }}"
-                    required
-                    readonly
-                >
-            </div>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimal 8 karakter"
+                required
+            >
+        </div>
 
-            <div class="form-group">
-                <label for="password">
-                    Password Baru
-                </label>
+        <div class="form-group">
+            <label for="password_confirmation">
+                Konfirmasi Password Baru
+            </label>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Minimal 8 karakter"
-                    required
-                >
-            </div>
+            <input
+                type="password"
+                id="password_confirmation"
+                name="password_confirmation"
+                placeholder="Ulangi password baru"
+                required
+            >
+        </div>
 
-            <div class="form-group">
-                <label for="password_confirmation">
-                    Konfirmasi Password Baru
-                </label>
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn-primary">
+                Simpan Password Baru
+            </button>
 
-                <input
-                    type="password"
-                    id="password_confirmation"
-                    name="password_confirmation"
-                    placeholder="Ulangi password baru"
-                    required
-                >
-            </div>
+            <a href="{{ route('login') }}" class="btn-secondary">
+                Kembali ke Login
+            </a>
+        </div>
+    </form>
 
-            <div style="margin-top: 20px;">
-                <button type="submit" class="btn-primary">
-                    Simpan Password Baru
-                </button>
-
-                <a href="{{ route('login') }}" class="btn-secondary">
-                    Kembali ke Login
-                </a>
-            </div>
-
-        </form>
-
-    </div>
+</div>
 
 @endsection

@@ -15,7 +15,6 @@
 
     </div>
 
-
     <div class="card">
 
         @if ($tagihan->isEmpty())
@@ -31,7 +30,6 @@
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>No</th>
                             <th>Periode</th>
@@ -41,9 +39,7 @@
                             <th>Jumlah Bayar</th>
                             <th>Status Pembayaran</th>
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
@@ -61,13 +57,11 @@
                                     {{ $loop->iteration }}
                                 </td>
 
-
                                 <td>
                                     {{ \Carbon\Carbon::parse($item->periode)
                                         ->locale('id')
                                         ->translatedFormat('F Y') }}
                                 </td>
-
 
                                 <td>
                                     Rp {{ number_format(
@@ -77,7 +71,6 @@
                                         '.'
                                     ) }}
                                 </td>
-
 
                                 <td>
 
@@ -103,7 +96,6 @@
 
                                 </td>
 
-
                                 <td>
 
                                     @if ($pembayaranTerakhir)
@@ -119,7 +111,6 @@
                                     @endif
 
                                 </td>
-
 
                                 <td>
 
@@ -140,7 +131,6 @@
 
                                 </td>
 
-
                                 <td>
 
                                     @if (!$pembayaranTerakhir)
@@ -149,13 +139,11 @@
                                             Belum Dibayar
                                         </span>
 
-
                                     @elseif ($pembayaranTerakhir->status_pembayaran === 'Lunas')
 
                                         <span class="badge badge-success">
                                             Lunas
                                         </span>
-
 
                                     @elseif ($pembayaranTerakhir->status_pembayaran === 'Menunggu Verifikasi')
 
@@ -163,13 +151,11 @@
                                             Menunggu Verifikasi
                                         </span>
 
-
                                     @elseif ($pembayaranTerakhir->status_pembayaran === 'Ditolak')
 
                                         <span class="badge badge-danger">
                                             Ditolak
                                         </span>
-
 
                                     @else
 

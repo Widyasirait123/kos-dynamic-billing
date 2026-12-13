@@ -21,6 +21,16 @@
         menggunakan nominal yang telah tersimpan.
     </div>
 
+    @if ($errors->any())
+        <div class="alert-error">
+            <ul style="margin: 0; padding-left: 20px;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form
         action="{{ route('komponen-biaya.update', $komponenBiaya->id_komponen) }}"
         method="POST"
@@ -29,10 +39,7 @@
         @method('PUT')
 
         <div class="form-group">
-
-            <label for="nama_komponen">
-                Nama Komponen
-            </label>
+            <label for="nama_komponen">Nama Komponen</label>
 
             <input
                 type="text"
@@ -42,60 +49,37 @@
                 placeholder="Contoh: WiFi, Listrik, Air"
                 required
             >
-
         </div>
 
         <div class="form-group">
+            <label for="jenis_biaya">Jenis Biaya</label>
 
-            <label for="jenis_biaya">
-                Jenis Biaya
-            </label>
-
-            <select
-                id="jenis_biaya"
-                name="jenis_biaya"
-                required
-            >
-
-                <option
-                    value="Tetap"
-                    {{ old('jenis_biaya', $komponenBiaya->jenis_biaya) === 'Tetap' ? 'selected' : '' }}
-                >
+            <select id="jenis_biaya" name="jenis_biaya" required>
+                <option value="Tetap"
+                    {{ old('jenis_biaya', $komponenBiaya->jenis_biaya) === 'Tetap' ? 'selected' : '' }}>
                     Tetap
                 </option>
 
-                <option
-                    value="Berubah"
-                    {{ old('jenis_biaya', $komponenBiaya->jenis_biaya) === 'Berubah' ? 'selected' : '' }}
-                >
+                <option value="Berubah"
+                    {{ old('jenis_biaya', $komponenBiaya->jenis_biaya) === 'Berubah' ? 'selected' : '' }}>
                     Berubah
                 </option>
 
-                <option
-                    value="Kondisional"
-                    {{ old('jenis_biaya', $komponenBiaya->jenis_biaya) === 'Kondisional' ? 'selected' : '' }}
-                >
+                <option value="Kondisional"
+                    {{ old('jenis_biaya', $komponenBiaya->jenis_biaya) === 'Kondisional' ? 'selected' : '' }}>
                     Kondisional
                 </option>
-
             </select>
 
-            <p
-                class="text-muted"
-                style="margin-top: -8px; font-size: 13px;"
-            >
+            <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
                 Tetap untuk nominal tetap, Berubah untuk nominal
                 yang berbeda setiap periode, dan Kondisional untuk
                 biaya yang digunakan jika diperlukan.
             </p>
-
         </div>
 
         <div class="form-group">
-
-            <label for="nominal_default">
-                Nominal Default
-            </label>
+            <label for="nominal_default">Nominal Default</label>
 
             <input
                 type="number"
@@ -106,68 +90,43 @@
                 placeholder="Contoh: 40000"
             >
 
-            <p
-                class="text-muted"
-                style="margin-top: -8px; font-size: 13px;"
-            >
+            <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
+                Wajib diisi untuk biaya Tetap.
                 Untuk biaya Berubah atau Kondisional,
-                nominal dapat dikosongkan jika nilainya
-                ditentukan saat pembuatan tagihan.
+                nominal dapat dikosongkan jika ditentukan
+                saat pembuatan tagihan.
             </p>
-
         </div>
 
         <div class="form-group">
+            <label for="status_komponen">Status Komponen</label>
 
-            <label for="status_komponen">
-                Status Komponen
-            </label>
-
-            <select
-                id="status_komponen"
-                name="status_komponen"
-                required
-            >
-
-                <option
-                    value="Aktif"
-                    {{ old('status_komponen', $komponenBiaya->status_komponen) === 'Aktif' ? 'selected' : '' }}
-                >
+            <select id="status_komponen" name="status_komponen" required>
+                <option value="Aktif"
+                    {{ old('status_komponen', $komponenBiaya->status_komponen) === 'Aktif' ? 'selected' : '' }}>
                     Aktif
                 </option>
 
-                <option
-                    value="Tidak Aktif"
-                    {{ old('status_komponen', $komponenBiaya->status_komponen) === 'Tidak Aktif' ? 'selected' : '' }}
-                >
+                <option value="Tidak Aktif"
+                    {{ old('status_komponen', $komponenBiaya->status_komponen) === 'Tidak Aktif' ? 'selected' : '' }}>
                     Tidak Aktif
                 </option>
-
             </select>
 
-            <p
-                class="text-muted"
-                style="margin-top: -8px; font-size: 13px;"
-            >
+            <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
                 Komponen Tidak Aktif tidak digunakan
                 pada pembuatan tagihan baru.
             </p>
-
         </div>
 
         <div class="form-actions">
-
             <button type="submit">
                 Simpan Perubahan
             </button>
 
-            <a
-                href="{{ route('komponen-biaya.index') }}"
-                class="btn btn-secondary"
-            >
+            <a href="{{ route('komponen-biaya.index') }}" class="btn btn-secondary">
                 Batal
             </a>
-
         </div>
 
     </form>

@@ -31,19 +31,11 @@ class Pembayaran extends Model
 
     public function tagihan()
     {
-        return $this->belongsTo(
-            Tagihan::class,
-            'id_tagihan',
-            'id_tagihan'
-        );
+        return $this->belongsTo(Tagihan::class, 'id_tagihan', 'id_tagihan');
     }
 
     public function verifikasiPembayaran()
     {
-        return $this->hasOne(
-            VerifikasiPembayaran::class,
-            'id_pembayaran',
-            'id_pembayaran'
-        );
+        return $this->hasOne(VerifikasiPembayaran::class, 'id_pembayaran', 'id_pembayaran');
     }
 }

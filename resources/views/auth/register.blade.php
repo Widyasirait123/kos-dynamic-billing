@@ -124,7 +124,7 @@
 
 
     /* ==============================
-       ILUSTRASI
+       //ILUSTRASI//
     ============================== */
 
     .register-illustration {
@@ -802,6 +802,23 @@
                         placeholder="Masukkan nama"
                         required
                         autofocus
+                    >
+
+                </div>
+
+                <div class="register-form-group">
+
+                    <label for="nama_kos">
+                        Nama Kos
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nama_kos"
+                        name="nama_kos"
+                        value="{{ old('nama_kos') }}"
+                        placeholder="Masukkan nama kos"
+                        required
                     >
 
                 </div>

@@ -19,17 +19,19 @@
     .auth-container {
         position: relative;
         z-index: 2;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 70px;
         width: 100%;
         max-width: 1150px;
         min-height: 650px;
         margin: auto;
         padding: 40px;
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        align-items: center;
-        gap: 70px;
         box-sizing: border-box;
     }
+
+    /* Bagian ilustrasi dan informasi */
 
     .auth-visual {
         position: relative;
@@ -42,16 +44,16 @@
         gap: 12px;
         margin-bottom: 50px;
         color: #1e3a8a;
-        font-weight: 800;
         font-size: 18px;
+        font-weight: 800;
     }
 
     .brand-logo {
-        width: 46px;
-        height: 46px;
         display: flex;
         align-items: center;
         justify-content: center;
+        width: 46px;
+        height: 46px;
         border-radius: 14px;
         background: linear-gradient(135deg, #2563eb, #4f46e5);
         box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
@@ -67,8 +69,8 @@
         margin-bottom: 15px;
         color: #0f172a;
         font-size: 40px;
-        line-height: 1.2;
         font-weight: 800;
+        line-height: 1.2;
     }
 
     .visual-title span {
@@ -83,22 +85,24 @@
         line-height: 1.8;
     }
 
+    /* Ilustrasi rumah kos */
+
     .kos-illustration {
         position: relative;
-        height: 280px;
-        margin-top: 35px;
         display: flex;
         align-items: flex-end;
         justify-content: center;
+        height: 280px;
+        margin-top: 35px;
     }
 
     .illustration-circle {
         position: absolute;
+        top: 5px;
         width: 260px;
         height: 260px;
         border-radius: 50%;
         background: linear-gradient(135deg, #dbeafe, #eef2ff);
-        top: 5px;
     }
 
     .building {
@@ -106,31 +110,31 @@
         z-index: 3;
         width: 290px;
         height: 180px;
-        background: white;
-        border-radius: 14px 14px 5px 5px;
-        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
         border: 2px solid #bfdbfe;
+        border-radius: 14px 14px 5px 5px;
+        background: white;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
     }
 
     .building-roof {
         position: absolute;
+        top: -20px;
+        left: -17px;
         width: 320px;
         height: 24px;
-        left: -17px;
-        top: -20px;
-        background: linear-gradient(90deg, #2563eb, #4f46e5);
         border-radius: 10px 10px 4px 4px;
+        background: linear-gradient(90deg, #2563eb, #4f46e5);
     }
 
     .building-sign {
         position: absolute;
         top: 18px;
         left: 50%;
-        transform: translateX(-50%);
         padding: 5px 16px;
+        transform: translateX(-50%);
+        border-radius: 20px;
         background: #eff6ff;
         color: #2563eb;
-        border-radius: 20px;
         font-size: 11px;
         font-weight: 800;
         white-space: nowrap;
@@ -138,9 +142,9 @@
 
     .rooms {
         position: absolute;
-        left: 25px;
         right: 25px;
         bottom: 22px;
+        left: 25px;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 14px;
@@ -149,32 +153,32 @@
     .room {
         position: relative;
         height: 82px;
-        background: #eff6ff;
         border: 2px solid #bfdbfe;
         border-radius: 7px 7px 2px 2px;
+        background: #eff6ff;
     }
 
     .room::before {
-        content: "";
         position: absolute;
-        width: 25px;
-        height: 33px;
         bottom: 0;
         left: 50%;
+        width: 25px;
+        height: 33px;
         transform: translateX(-50%);
-        background: #2563eb;
         border-radius: 4px 4px 0 0;
+        background: #2563eb;
+        content: "";
     }
 
     .room::after {
-        content: "";
         position: absolute;
+        bottom: 14px;
+        left: calc(50% + 6px);
         width: 7px;
         height: 7px;
         border-radius: 50%;
         background: white;
-        bottom: 14px;
-        left: calc(50% + 6px);
+        content: "";
     }
 
     .plant {
@@ -194,26 +198,28 @@
     }
 
     .plant::before {
-        content: "";
         position: absolute;
-        width: 30px;
-        height: 30px;
         top: 0;
         left: 2px;
-        background: #22c55e;
+        width: 30px;
+        height: 30px;
         border-radius: 70% 30% 65% 35%;
+        background: #22c55e;
+        content: "";
     }
 
     .plant::after {
-        content: "";
         position: absolute;
-        width: 24px;
-        height: 25px;
         bottom: 0;
         left: 5px;
-        background: #f59e0b;
+        width: 24px;
+        height: 25px;
         border-radius: 5px 5px 8px 8px;
+        background: #f59e0b;
+        content: "";
     }
+
+    /* Form login */
 
     .auth-form-area {
         width: 100%;
@@ -242,8 +248,8 @@
     .form-description {
         margin: 0 0 32px;
         color: #64748b;
-        line-height: 1.7;
         font-size: 14px;
+        line-height: 1.7;
     }
 
     .form-group {
@@ -287,17 +293,19 @@
         width: 100%;
         margin-top: 5px;
         padding: 13px;
+        border: none;
         border-radius: 10px;
         font-weight: 700;
+        cursor: pointer;
     }
 
     .register-section {
         margin-top: 27px;
         padding-top: 22px;
         border-top: 1px solid #e2e8f0;
-        text-align: center;
         color: #64748b;
         font-size: 14px;
+        text-align: center;
     }
 
     .register-section a {
@@ -310,6 +318,8 @@
         text-decoration: underline;
     }
 
+    /* Dekorasi latar belakang */
+
     .decoration {
         position: absolute;
         border-radius: 50%;
@@ -317,26 +327,28 @@
     }
 
     .decoration-one {
-        width: 160px;
-        height: 160px;
         top: -70px;
         right: 30%;
+        width: 160px;
+        height: 160px;
         background: rgba(37, 99, 235, 0.05);
     }
 
     .decoration-two {
-        width: 220px;
-        height: 220px;
         bottom: -120px;
         left: -70px;
+        width: 220px;
+        height: 220px;
         background: rgba(79, 70, 229, 0.06);
     }
 
+    /* Tampilan tablet */
+
     @media (max-width: 900px) {
         .auth-container {
-            max-width: 650px;
             grid-template-columns: 1fr;
             gap: 20px;
+            max-width: 650px;
             padding: 40px 30px;
         }
 
@@ -366,6 +378,8 @@
         }
     }
 
+    /* Tampilan HP */
+
     @media (max-width: 600px) {
         .auth-page {
             border-radius: 16px;
@@ -388,9 +402,9 @@
         }
 
         .kos-illustration {
-            transform: scale(0.85);
-            margin-left: -25px;
             margin-right: -25px;
+            margin-left: -25px;
+            transform: scale(0.85);
         }
 
         .auth-form-area h1 {
@@ -405,6 +419,8 @@
     <div class="decoration decoration-two"></div>
 
     <div class="auth-container">
+
+        {{-- Bagian ilustrasi --}}
 
         <div class="auth-visual">
 
@@ -466,6 +482,8 @@
 
         </div>
 
+        {{-- Bagian form login --}}
+
         <div class="auth-form-area">
 
             <span class="form-badge">
@@ -481,26 +499,7 @@
                 untuk mengakses sistem.
             </p>
 
-            @if (session('success'))
-                <div class="alert-success">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="alert-error">
-                    @foreach ($errors->all() as $error)
-                        <p style="margin: 0;">
-                            {{ $error }}
-                        </p>
-                    @endforeach
-                </div>
-            @endif
-
-            <form
-                action="{{ route('login.process') }}"
-                method="POST"
-            >
+            <form action="{{ route('login.process') }}" method="POST">
 
                 @csrf
 
@@ -516,6 +515,7 @@
                         name="email"
                         value="{{ old('email') }}"
                         placeholder="Masukkan email Anda"
+                        autocomplete="email"
                         required
                         autofocus
                     >
@@ -533,21 +533,21 @@
                         id="password"
                         name="password"
                         placeholder="Masukkan password"
+                        autocomplete="current-password"
                         required
                     >
 
                 </div>
 
                 <div class="forgot-password">
+
                     <a href="{{ route('password.request') }}">
                         Lupa Password?
                     </a>
+
                 </div>
 
-                <button
-                    type="submit"
-                    class="login-btn"
-                >
+                <button type="submit" class="login-btn">
                     Masuk
                 </button>
 

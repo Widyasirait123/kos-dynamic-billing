@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Data Tagihan')
@@ -6,6 +5,7 @@
 @section('content')
 
     <div class="card">
+
         <h1>Data Tagihan</h1>
 
         <p class="text-muted">
@@ -13,27 +13,28 @@
             periode serta komponen biaya yang berlaku.
         </p>
 
-        @if (session('error'))
-            <div class="alert-error">
-                {{ session('error') }}
-            </div>
-        @endif
-
         <div class="actions">
             <a href="{{ route('tagihan.create') }}" class="btn">
                 + Buat Tagihan
             </a>
         </div>
+
     </div>
 
     <div class="card">
+
         @if ($tagihan->isEmpty())
+
             <p class="text-muted">
                 Belum ada data tagihan.
             </p>
+
         @else
+
             <div class="table-responsive">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>No</th>
@@ -48,9 +49,14 @@
                     </thead>
 
                     <tbody>
+
                         @foreach ($tagihan as $item)
+
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
+
+                                <td>
+                                    {{ $loop->iteration }}
+                                </td>
 
                                 <td>
                                     {{ $item->penghuni->user->nama ?? '-' }}
@@ -91,6 +97,7 @@
                                 </td>
 
                                 <td>
+
                                     @php
                                         $pembayaranMenunggu = $item->pembayaran
                                             ->where('status_pembayaran', 'Menunggu Verifikasi')
@@ -102,6 +109,7 @@
                                     @endphp
 
                                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+
                                         <a
                                             href="{{ route('tagihan.show', $item->id_tagihan) }}"
                                             class="btn"
@@ -117,14 +125,23 @@
                                                 Ubah
                                             </a>
                                         @endif
+
                                     </div>
+
                                 </td>
+
                             </tr>
+
                         @endforeach
+
                     </tbody>
+
                 </table>
+
             </div>
+
         @endif
+
     </div>
 
 @endsection

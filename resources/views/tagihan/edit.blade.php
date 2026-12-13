@@ -55,10 +55,7 @@
                     type="date"
                     id="tanggal_tagihan"
                     name="tanggal_tagihan"
-                    value="{{ old(
-                        'tanggal_tagihan',
-                        $tagihan->tanggal_tagihan->format('Y-m-d')
-                    ) }}"
+                    value="{{ old('tanggal_tagihan', $tagihan->tanggal_tagihan->format('Y-m-d')) }}"
                     required
                 >
             </div>
@@ -72,10 +69,7 @@
                     type="date"
                     id="tanggal_jatuh_tempo"
                     name="tanggal_jatuh_tempo"
-                    value="{{ old(
-                        'tanggal_jatuh_tempo',
-                        $tagihan->tanggal_jatuh_tempo->format('Y-m-d')
-                    ) }}"
+                    value="{{ old('tanggal_jatuh_tempo', $tagihan->tanggal_jatuh_tempo->format('Y-m-d')) }}"
                     required
                 >
             </div>
@@ -96,9 +90,7 @@
             </div>
 
             <div class="table-responsive">
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>Komponen</th>
@@ -108,15 +100,11 @@
                     </thead>
 
                     <tbody>
-
                         @foreach ($komponenBiaya as $komponen)
 
                             @php
                                 $detailLama = $tagihan->detailTagihan
-                                    ->firstWhere(
-                                        'id_komponen',
-                                        $komponen->id_komponen
-                                    );
+                                    ->firstWhere('id_komponen', $komponen->id_komponen);
 
                                 $nominalLama = $detailLama
                                     ? $detailLama->nominal
@@ -124,7 +112,6 @@
                             @endphp
 
                             <tr>
-
                                 <td>
                                     <strong>
                                         {{ $komponen->nama_komponen }}
@@ -132,39 +119,28 @@
                                 </td>
 
                                 <td>
-
                                     @if ($komponen->jenis_biaya === 'Tetap')
-
                                         <span class="badge badge-primary">
                                             Tetap
                                         </span>
-
                                     @elseif ($komponen->jenis_biaya === 'Berubah')
-
                                         <span class="badge badge-warning">
                                             Berubah
                                         </span>
-
                                     @else
-
                                         <span class="badge badge-secondary">
                                             Kondisional
                                         </span>
-
                                     @endif
-
                                 </td>
 
                                 <td>
-
                                     @if ($komponen->nama_komponen === 'Sewa Kamar')
-
                                         <span class="text-muted">
                                             Otomatis sesuai harga sewa kamar
                                         </span>
 
                                     @elseif ($komponen->jenis_biaya === 'Tetap')
-
                                         <input
                                             type="number"
                                             value="{{ $komponen->nominal_default }}"
@@ -173,37 +149,24 @@
                                         >
 
                                     @else
-
                                         <input
                                             type="number"
                                             name="komponen[{{ $komponen->id_komponen }}]"
-                                            value="{{ old(
-                                                'komponen.' . $komponen->id_komponen,
-                                                $nominalLama
-                                            ) }}"
+                                            value="{{ old('komponen.' . $komponen->id_komponen, $nominalLama) }}"
                                             min="0"
                                             placeholder="Masukkan nominal"
                                             style="margin: 0;"
                                         >
-
                                     @endif
-
                                 </td>
-
                             </tr>
 
                         @endforeach
-
                     </tbody>
-
                 </table>
-
             </div>
 
-            <div
-                class="form-info"
-                style="margin-top: 20px;"
-            >
+            <div class="form-info" style="margin-top: 20px;">
                 <strong>Catatan</strong>
 
                 <div style="margin-top: 7px;">
@@ -213,21 +176,16 @@
             </div>
 
             <div class="form-actions">
-
                 <button type="submit">
                     Simpan Perubahan
                 </button>
 
                 <a
-                    href="{{ route(
-                        'tagihan.show',
-                        $tagihan->id_tagihan
-                    ) }}"
+                    href="{{ route('tagihan.show', $tagihan->id_tagihan) }}"
                     class="btn btn-secondary"
                 >
                     Batal
                 </a>
-
             </div>
 
         </form>

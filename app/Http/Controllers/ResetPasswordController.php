@@ -20,13 +20,13 @@ class ResetPasswordController extends Controller
 
     public function reset(Request $request)
     {
-        $request->validate([
-            'token' => 'required',
-            'email' => 'required|email',
-            'password' => 'required|min:8|confirmed',
+        $validated = $request->validate([
+            'token' => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = User::where('email', $request->email)
+        $user = User::where('email', $validated['email'])
             ->whereIn('role', ['Pemilik Kos', 'Penghuni'])
             ->where('status_akun', 'Aktif')
             ->first();
@@ -38,12 +38,7 @@ class ResetPasswordController extends Controller
         }
 
         $status = Password::reset(
-            $request->only(
-                'email',
-                'password',
-                'password_confirmation',
-                'token'
-            ),
+            $validated,
             function ($user, $password) {
                 $user->forceFill([
                     'password' => Hash::make($password),

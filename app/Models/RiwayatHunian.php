@@ -31,19 +31,11 @@ class RiwayatHunian extends Model
 
     public function penghuni()
     {
-        return $this->belongsTo(
-            Penghuni::class,
-            'id_penghuni',
-            'id_penghuni'
-        );
+        return $this->belongsTo(Penghuni::class, 'id_penghuni', 'id_penghuni');
     }
 
     public function kamar()
     {
-        return $this->belongsTo(
-            Kamar::class,
-            'id_kamar',
-            'id_kamar'
-        );
+        return $this->belongsTo(Kamar::class, 'id_kamar', 'id_kamar');
     }
 }

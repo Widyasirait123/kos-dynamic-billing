@@ -16,36 +16,23 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
+        if (!Auth::attempt($credentials)) {
+            return back()
+                ->withErrors([
+                    'email' => 'Email atau password salah.',
+                ])
+                ->onlyInput('email');
+        }
 
-            $user = Auth::user();
+        $request->session()->regenerate();
 
-            if ($user->status_akun !== 'Aktif') {
-                Auth::logout();
+        $user = Auth::user();
 
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-
-                return back()
-                    ->withErrors([
-                        'email' => 'Akun Anda sudah tidak aktif.',
-                    ])
-                    ->onlyInput('email');
-            }
-
-            if ($user->role === 'Pemilik Kos') {
-                return redirect()->route('dashboard');
-            }
-
-            if ($user->role === 'Penghuni') {
-                return redirect()->route('penghuni.dashboard');
-            }
-
+        if ($user->status_akun !== 'Aktif') {
             Auth::logout();
 
             $request->session()->invalidate();
@@ -53,14 +40,27 @@ class LoginController extends Controller
 
             return back()
                 ->withErrors([
-                    'email' => 'Hak akses pengguna tidak valid.',
+                    'email' => 'Akun Anda sudah tidak aktif.',
                 ])
                 ->onlyInput('email');
         }
 
+        if ($user->role === 'Pemilik Kos') {
+            return redirect()->route('dashboard');
+        }
+
+        if ($user->role === 'Penghuni') {
+            return redirect()->route('penghuni.dashboard');
+        }
+
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return back()
             ->withErrors([
-                'email' => 'Email atau password salah.',
+                'email' => 'Hak akses pengguna tidak valid.',
             ])
             ->onlyInput('email');
     }

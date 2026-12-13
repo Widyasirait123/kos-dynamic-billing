@@ -28,19 +28,11 @@ class DetailTagihan extends Model
 
     public function tagihan()
     {
-        return $this->belongsTo(
-            Tagihan::class,
-            'id_tagihan',
-            'id_tagihan'
-        );
+        return $this->belongsTo(Tagihan::class, 'id_tagihan', 'id_tagihan');
     }
 
     public function komponenBiaya()
     {
-        return $this->belongsTo(
-            KomponenBiaya::class,
-            'id_komponen',
-            'id_komponen'
-        );
+        return $this->belongsTo(KomponenBiaya::class, 'id_komponen', 'id_komponen');
     }
 }

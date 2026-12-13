@@ -12,10 +12,7 @@ class KomponenBiayaController extends Controller
         $komponenBiaya = KomponenBiaya::orderBy('nama_komponen', 'asc')
             ->get();
 
-        return view(
-            'komponen-biaya.index',
-            compact('komponenBiaya')
-        );
+        return view('komponen-biaya.index', compact('komponenBiaya'));
     }
 
     public function create()
@@ -26,10 +23,10 @@ class KomponenBiayaController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-        'nama_komponen' => 'required|string|max:255',
-        'jenis_biaya' => 'required|in:Tetap,Berubah,Kondisional',
-        'nominal_default' => 'nullable|numeric|min:0',
-        'status_komponen' => 'required|in:Aktif,Tidak Aktif',
+            'nama_komponen' => ['required', 'string', 'max:255'],
+            'jenis_biaya' => ['required', 'in:Tetap,Berubah,Kondisional'],
+            'nominal_default' => ['nullable', 'numeric', 'min:0'],
+            'status_komponen' => ['required', 'in:Aktif,Tidak Aktif'],
         ]);
 
         KomponenBiaya::create($validated);
@@ -39,48 +36,32 @@ class KomponenBiayaController extends Controller
             ->with('success', 'Komponen biaya berhasil ditambahkan.');
     }
 
-    public function show(KomponenBiaya $komponenBiaya)
-    {
-        //
-    }
-
     public function edit(KomponenBiaya $komponenBiaya)
     {
-        return view(
-        'komponen-biaya.edit',
-        compact('komponenBiaya')
-        );
+        return view('komponen-biaya.edit', compact('komponenBiaya'));
     }
 
-    public function update(
-       Request $request,
-       KomponenBiaya $komponenBiaya
-    ) {
+    public function update(Request $request, KomponenBiaya $komponenBiaya)
+    {
         $validated = $request->validate([
-            'nama_komponen' => 'required|string|max:255',
-            'jenis_biaya' => 'required|in:Tetap,Berubah,Kondisional',
-            'nominal_default' => 'nullable|numeric|min:0',
-            'status_komponen' => 'required|in:Aktif,Tidak Aktif',
+            'nama_komponen' => ['required', 'string', 'max:255'],
+            'jenis_biaya' => ['required', 'in:Tetap,Berubah,Kondisional'],
+            'nominal_default' => ['nullable', 'numeric', 'min:0'],
+            'status_komponen' => ['required', 'in:Aktif,Tidak Aktif'],
         ]);
 
         $komponenBiaya->update($validated);
 
         return redirect()
             ->route('komponen-biaya.index')
-            ->with(
-                'success',
-                'Komponen biaya berhasil diperbarui.'
-            );
+            ->with('success', 'Komponen biaya berhasil diperbarui.');
     }
 
     public function destroy(KomponenBiaya $komponenBiaya)
     {
-        $sudahDigunakan = $komponenBiaya
-            ->detailTagihan()
-            ->exists();
-
-        if ($sudahDigunakan) {
-            return redirect('/komponen-biaya')
+        if ($komponenBiaya->detailTagihan()->exists()) {
+            return redirect()
+                ->route('komponen-biaya.index')
                 ->with(
                     'error',
                     'Komponen biaya tidak dapat dihapus karena sudah digunakan pada tagihan. Silakan ubah status menjadi Tidak Aktif.'
@@ -89,10 +70,8 @@ class KomponenBiayaController extends Controller
 
         $komponenBiaya->delete();
 
-        return redirect('/komponen-biaya')
-            ->with(
-                'success',
-                'Komponen biaya berhasil dihapus.'
-            );
+        return redirect()
+            ->route('komponen-biaya.index')
+            ->with('success', 'Komponen biaya berhasil dihapus.');
     }
 }

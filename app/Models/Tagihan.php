@@ -34,28 +34,16 @@ class Tagihan extends Model
 
     public function penghuni()
     {
-        return $this->belongsTo(
-            Penghuni::class,
-            'id_penghuni',
-            'id_penghuni'
-        );
+        return $this->belongsTo(Penghuni::class, 'id_penghuni', 'id_penghuni');
     }
 
     public function detailTagihan()
     {
-        return $this->hasMany(
-            DetailTagihan::class,
-            'id_tagihan',
-            'id_tagihan'
-        );
+        return $this->hasMany(DetailTagihan::class, 'id_tagihan', 'id_tagihan');
     }
 
     public function pembayaran()
     {
-        return $this->hasMany(
-            Pembayaran::class,
-            'id_tagihan',
-            'id_tagihan'
-        );
+        return $this->hasMany(Pembayaran::class, 'id_tagihan', 'id_tagihan');
     }
 }

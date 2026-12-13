@@ -15,24 +15,26 @@ class ForgotPasswordController extends Controller
 
     public function sendResetLinkEmail(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
         ]);
 
-        $user = User::where('email', $request->email)
+        $user = User::where('email', $validated['email'])
             ->whereIn('role', ['Pemilik Kos', 'Penghuni'])
             ->where('status_akun', 'Aktif')
             ->first();
 
         if (!$user) {
-            return back()->withErrors([
-                'email' => 'Email tidak ditemukan atau akun tidak aktif.',
-            ])->withInput();
+            return back()
+                ->withErrors([
+                    'email' => 'Email tidak ditemukan atau akun tidak aktif.',
+                ])
+                ->withInput();
         }
 
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        $status = Password::sendResetLink([
+            'email' => $validated['email'],
+        ]);
 
         if ($status === Password::RESET_LINK_SENT) {
             return back()->with(

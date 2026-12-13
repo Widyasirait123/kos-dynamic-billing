@@ -8,22 +8,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PenghuniMiddleware
 {
-    public function handle(
-        Request $request,
-        Closure $next
-    ): Response {
+    public function handle(Request $request, Closure $next): Response
+    {
         if (!$request->user()) {
             return redirect()->route('login');
         }
 
-        if (
-            $request->user()->role !== 'Penghuni' ||
-            $request->user()->status_akun !== 'Aktif'
-        ) {
-            abort(
-                403,
-                'Anda tidak memiliki akses ke halaman Penghuni.'
-            );
+        $user = $request->user();
+
+        if ($user->role !== 'Penghuni' || $user->status_akun !== 'Aktif') {
+            abort(403, 'Anda tidak memiliki akses ke halaman Penghuni.');
         }
 
         return $next($request);

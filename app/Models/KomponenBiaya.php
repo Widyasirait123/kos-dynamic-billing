@@ -29,10 +29,6 @@ class KomponenBiaya extends Model
 
     public function detailTagihan()
     {
-        return $this->hasMany(
-            DetailTagihan::class,
-            'id_komponen',
-            'id_komponen'
-        );
+        return $this->hasMany(DetailTagihan::class, 'id_komponen', 'id_komponen');
     }
 }

@@ -22,11 +22,7 @@ class Kamar extends Model
 
     public function riwayatHunian()
     {
-        return $this->hasMany(
-            RiwayatHunian::class,
-            'id_kamar',
-            'id_kamar'
-        );
+        return $this->hasMany(RiwayatHunian::class, 'id_kamar', 'id_kamar');
     }
 
     public function getRouteKeyName()

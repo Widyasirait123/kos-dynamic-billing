@@ -1,9 +1,20 @@
-
 @extends('layouts.app')
 
 @section('title', 'Dashboard Penghuni')
 
 @section('content')
+
+    <style>
+        .menu-penghuni {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 600px) {
+            .menu-penghuni {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 
     <div class="card">
 
@@ -13,74 +24,42 @@
 
         <p class="text-muted">
             Lihat informasi tagihan dan pembayaran
-            rumah kos Anda.
+            rumah kos melalui menu yang tersedia.
         </p>
 
     </div>
 
-    <div class="card" style="margin-top: 25px;">
+    <h2>Menu Utama</h2>
 
-        <h2>Informasi Tagihan Bulan Ini</h2>
+    <div class="menu-grid menu-penghuni">
 
-        @php
-            $tagihanBulanIni = \App\Models\Tagihan::whereHas('penghuni', function ($query) {
-                $query->where('id_user', auth()->id());
-            })
-            ->whereMonth('periode', now()->month)
-            ->whereYear('periode', now()->year)
-            ->latest('periode')
-            ->first();
-        @endphp
+        <a
+            href="{{ route('penghuni.tagihan.index') }}"
+            class="menu-card"
+        >
 
-        @if ($tagihanBulanIni)
-
-            <div style="margin-top: 15px;">
-
-                <p class="text-muted">
-                    Periode Tagihan:
-                    <strong>
-                        {{ \Carbon\Carbon::parse($tagihanBulanIni->periode)->translatedFormat('F Y') }}
-                    </strong>
-                </p>
-
-                <p class="text-muted">
-                    Total Tagihan:
-                </p>
-
-                <h2 style="margin-top: 5px;">
-                    Rp {{ number_format($tagihanBulanIni->total_tagihan, 0, ',', '.') }}
-                </h2>
-
-                <p>
-                    Status Tagihan:
-
-                    @if ($tagihanBulanIni->status_tagihan == 'Lunas')
-                        <span class="badge badge-success">Lunas</span>
-                    @elseif ($tagihanBulanIni->status_tagihan == 'Terlambat')
-                        <span class="badge badge-danger">Terlambat</span>
-                    @else
-                        <span class="badge badge-warning">
-                            {{ $tagihanBulanIni->status_tagihan }}
-                        </span>
-                    @endif
-
-                </p>
-
-                <a href="{{ route('penghuni.tagihan.index') }}"
-                   class="btn btn-primary"
-                   style="display: inline-block; margin-top: 10px;">
-                    Lihat Tagihan Saya
-                </a>
-
-            </div>
-
-        @else
+            <h3>📄 Tagihan Saya</h3>
 
             <p class="text-muted">
-                Belum ada tagihan untuk bulan ini.
+                Lihat tagihan dan rincian biaya
+                pada setiap periode.
             </p>
 
-        @endif
+        </a>
+
+        <a
+            href="{{ route('penghuni.riwayat') }}"
+            class="menu-card"
+        >
+
+            <h3>🕘 Riwayat Tagihan dan Pembayaran</h3>
+
+            <p class="text-muted">
+                Lihat riwayat tagihan dan pembayaran
+                yang telah dilakukan.
+            </p>
+
+        </a>
 
     </div>
 

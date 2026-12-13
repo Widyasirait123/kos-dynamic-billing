@@ -17,12 +17,10 @@
 
         </div>
 
-
         <div class="form-info">
             Perubahan kamar dan status tinggal akan memengaruhi
             data hunian serta status kamar penghuni.
         </div>
-
 
         <form
             action="{{ route('penghuni.update', $penghuni->id_penghuni) }}"
@@ -30,7 +28,6 @@
         >
             @csrf
             @method('PUT')
-
 
             <div class="form-group">
 
@@ -49,7 +46,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="email">
@@ -66,7 +62,6 @@
                 >
 
             </div>
-
 
             <div class="form-group">
 
@@ -85,7 +80,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="alamat">
@@ -100,7 +94,6 @@
                 >{{ old('alamat', $penghuni->alamat) }}</textarea>
 
             </div>
-
 
             <div class="form-group">
 
@@ -132,15 +125,11 @@
 
                 </select>
 
-                <p
-                    class="text-muted"
-                    style="margin-top: -8px; font-size: 13px;"
-                >
+                <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
                     Pilih kamar jika penghuni berstatus Aktif.
                 </p>
 
             </div>
-
 
             <div class="form-group">
 
@@ -170,17 +159,13 @@
 
                 </select>
 
-                <p
-                    class="text-muted"
-                    style="margin-top: -8px; font-size: 13px;"
-                >
+                <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
                     Jika status diubah menjadi Tidak Aktif,
                     akun penghuni akan dinonaktifkan dan kamar
                     akan tersedia kembali.
                 </p>
 
             </div>
-
 
             <div class="form-group">
 
@@ -196,15 +181,11 @@
                     placeholder="Minimal 8 karakter"
                 >
 
-                <p
-                    class="text-muted"
-                    style="margin-top: -8px; font-size: 13px;"
-                >
+                <p class="text-muted" style="margin-top: -8px; font-size: 13px;">
                     Kosongkan jika password tidak ingin diubah.
                 </p>
 
             </div>
-
 
             <div class="form-group">
 
@@ -221,7 +202,6 @@
                 >
 
             </div>
-
 
             <div class="form-actions">
 
