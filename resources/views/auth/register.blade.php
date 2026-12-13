@@ -45,10 +45,7 @@
         box-sizing: border-box;
     }
 
-
-    /* ==============================
-       BAGIAN KIRI
-    ============================== */
+    /* BAGIAN KIRI */
 
     .register-visual {
         position: relative;
@@ -122,10 +119,7 @@
         line-height: 1.8;
     }
 
-
-    /* ==============================
-       //ILUSTRASI//
-    ============================== */
+    /*ILUSTRASI*/
 
     .register-illustration {
         position: relative;
@@ -324,10 +318,7 @@
         border-radius: 5px 5px 8px 8px;
     }
 
-
-    /* ==============================
-       KEUNGGULAN SISTEM
-    ============================== */
+    /*KEUNGGULAN SISTEM*/
 
     .feature-list {
         margin-top: 28px;
@@ -378,9 +369,7 @@
     }
 
 
-    /* ==============================
-       BAGIAN FORM
-    ============================== */
+    /*BAGIAN FORM*/
 
     .register-form-area {
         width: 100%;
@@ -504,9 +493,7 @@
     }
 
 
-    /* ==============================
-       DEKORASI
-    ============================== */
+    /*DEKORASI*/
 
     .register-decoration {
         position: absolute;
@@ -536,10 +523,7 @@
         background: rgba(79, 70, 229, 0.06);
     }
 
-
-    /* ==============================
-       RESPONSIVE
-    ============================== */
+    /* RESPONSIVE */
 
     @media (max-width: 950px) {
 
@@ -631,10 +615,7 @@
 
     <div class="register-container">
 
-
-        {{-- =========================
-             BAGIAN KIRI
-        ========================== --}}
+    /*BAGIAN KIRI*/
 
         <div class="register-visual">
 
@@ -757,9 +738,7 @@
 
 
 
-        {{-- =========================
-             BAGIAN KANAN
-        ========================== --}}
+        /*BAGIAN KANAN*/
 
         <div class="register-form-area">
 
