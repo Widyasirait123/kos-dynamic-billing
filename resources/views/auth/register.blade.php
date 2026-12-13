@@ -615,7 +615,7 @@
 
     <div class="register-container">
 
-    /*BAGIAN KIRI*/
+    {{-- Bagian kiri --}}
 
         <div class="register-visual">
 
@@ -736,9 +736,7 @@
 
         </div>
 
-
-
-        /*BAGIAN KANAN*/
+        {{-- Bagian kanan --}}
 
         <div class="register-form-area">
 
