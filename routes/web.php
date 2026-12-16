@@ -59,9 +59,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 // Dashboard Penghuni
-Route::get('/penghuni/dashboard', function () {
-    return view('penghuni.dashboard');
-})
+Route::get('/penghuni/dashboard', [TagihanPenghuniController::class, 'dashboard'])
     ->middleware(['auth', 'penghuni'])
     ->name('penghuni.dashboard');
 

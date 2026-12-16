@@ -257,7 +257,7 @@
                         </tr>
 
                         <tr>
-                            <th>Tanggal Upload</th>
+                            <th>Tanggal Unggah</th>
                             <td>
                                 {{ \Carbon\Carbon::parse(
                                     $pembayaranTerakhir->tanggal_pembayaran
@@ -340,7 +340,7 @@
 
             <div class="card">
 
-                <h2>Upload Bukti Pembayaran</h2>
+                <h2>Unggah Bukti Pembayaran</h2>
 
                 <p class="text-muted">
                     Unggah bukti pembayaran untuk tagihan ini.
@@ -407,7 +407,7 @@
                     <div class="form-actions">
 
                         <button type="submit">
-                            Upload Bukti Pembayaran
+                            Unggah Bukti Pembayaran
                         </button>
 
                     </div>

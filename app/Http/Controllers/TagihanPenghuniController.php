@@ -7,6 +7,27 @@ use Illuminate\Support\Facades\Auth;
 
 class TagihanPenghuniController extends Controller
 {
+    public function dashboard()
+{
+    $penghuni = Auth::user()->penghuni;
+
+    if (!$penghuni) {
+        abort(403, 'Data penghuni tidak ditemukan.');
+    }
+
+    $this->updateStatusTerlambat($penghuni->id_penghuni);
+
+    $tagihanBulanIni = Tagihan::where(
+        'id_penghuni',
+        $penghuni->id_penghuni
+    )
+        ->whereMonth('periode', now()->month)
+        ->whereYear('periode', now()->year)
+        ->first();
+
+    return view('penghuni.dashboard', compact('tagihanBulanIni'));
+}
+
     public function index()
     {
         $penghuni = Auth::user()->penghuni;
