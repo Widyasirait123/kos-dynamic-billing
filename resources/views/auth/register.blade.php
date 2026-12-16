@@ -760,6 +760,7 @@
             <form
                 action="{{ route('register.store') }}"
                 method="POST"
+                autocomplete="off"
             >
 
                 @csrf
@@ -775,10 +776,9 @@
                         type="text"
                         id="nama"
                         name="nama"
-                        value="{{ old('nama') }}"
                         placeholder="Masukkan nama"
+                        autocomplete="off"
                         required
-                        autofocus
                     >
 
                 </div>
@@ -793,8 +793,8 @@
                         type="text"
                         id="nama_kos"
                         name="nama_kos"
-                        value="{{ old('nama_kos') }}"
                         placeholder="Masukkan nama kos"
+                        autocomplete="off"
                         required
                     >
 
@@ -811,8 +811,10 @@
                         type="email"
                         id="email"
                         name="email"
-                        value="{{ old('email') }}"
                         placeholder="Masukkan email"
+                        autocomplete="off"
+                        readonly
+                        onfocus="this.removeAttribute('readonly')"
                         required
                     >
 
@@ -829,8 +831,8 @@
                         type="text"
                         id="no_hp"
                         name="no_hp"
-                        value="{{ old('no_hp') }}"
                         placeholder="Masukkan nomor HP"
+                        autocomplete="off"
                         required
                     >
 
@@ -848,6 +850,9 @@
                         id="password"
                         name="password"
                         placeholder="Masukkan password"
+                        autocomplete="new-password"
+                        readonly
+                        onfocus="this.removeAttribute('readonly')"
                         required
                     >
 
@@ -865,6 +870,7 @@
                         id="password_confirmation"
                         name="password_confirmation"
                         placeholder="Masukkan kembali password"
+                        autocomplete="off"
                         required
                     >
 

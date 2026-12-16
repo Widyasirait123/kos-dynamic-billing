@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Login')
@@ -31,7 +32,7 @@
         box-sizing: border-box;
     }
 
-    /* Bagian ilustrasi dan informasi */
+    /* BAGIAN ILUSTRASI DAN INFORMASI */
 
     .auth-visual {
         position: relative;
@@ -85,7 +86,7 @@
         line-height: 1.8;
     }
 
-    /* Ilustrasi rumah kos */
+    /* ILUSTRASI RUMAH KOS */
 
     .kos-illustration {
         position: relative;
@@ -219,7 +220,7 @@
         content: "";
     }
 
-    /* Form login */
+    /* FORM LOGIN */
 
     .auth-form-area {
         width: 100%;
@@ -318,7 +319,7 @@
         text-decoration: underline;
     }
 
-    /* Dekorasi latar belakang */
+    /* DEKORASI LATAR BELAKANG */
 
     .decoration {
         position: absolute;
@@ -342,7 +343,7 @@
         background: rgba(79, 70, 229, 0.06);
     }
 
-    /* Tampilan tablet */
+    /* TAMPILAN TABLET */
 
     @media (max-width: 900px) {
         .auth-container {
@@ -378,7 +379,7 @@
         }
     }
 
-    /* Tampilan HP */
+    /* TAMPILAN HP */
 
     @media (max-width: 600px) {
         .auth-page {
@@ -420,7 +421,7 @@
 
     <div class="auth-container">
 
-        {{-- Bagian ilustrasi --}}
+        {{-- BAGIAN ILUSTRASI --}}
 
         <div class="auth-visual">
 
@@ -482,7 +483,7 @@
 
         </div>
 
-        {{-- Bagian form login --}}
+        {{-- BAGIAN FORM LOGIN --}}
 
         <div class="auth-form-area">
 
@@ -499,9 +500,34 @@
                 untuk mengakses sistem.
             </p>
 
-            <form action="{{ route('login.process') }}" method="POST">
+            <form
+                action="{{ route('login.process') }}"
+                method="POST"
+                autocomplete="off"
+                id="formLoginKos"
+            >
 
                 @csrf
+
+                {{-- Input tersembunyi untuk mengurangi autofill --}}
+
+                <input
+                    type="text"
+                    name="username_dummy"
+                    autocomplete="username"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    style="position:absolute;left:-9999px;"
+                >
+
+                <input
+                    type="password"
+                    name="password_dummy"
+                    autocomplete="new-password"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    style="position:absolute;left:-9999px;"
+                >
 
                 <div class="form-group">
 
@@ -513,11 +539,9 @@
                         type="email"
                         id="email"
                         name="email"
-                        value="{{ old('email') }}"
                         placeholder="Masukkan email Anda"
-                        autocomplete="email"
+                        autocomplete="off"
                         required
-                        autofocus
                     >
 
                 </div>
@@ -533,7 +557,7 @@
                         id="password"
                         name="password"
                         placeholder="Masukkan password"
-                        autocomplete="current-password"
+                        autocomplete="new-password"
                         required
                     >
 

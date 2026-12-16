@@ -35,8 +35,7 @@ class RegisterController extends Controller
             'status_akun' => 'Aktif',
         ]);
 
-        Auth::login($user);
-
-        return redirect()->route('dashboard');
+        return redirect()->route('login')
+            ->with('success', 'Registrasi berhasil. Silakan login menggunakan akun Anda.');
     }
 }

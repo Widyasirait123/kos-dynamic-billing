@@ -4,18 +4,6 @@
 
 @section('content')
 
-    <style>
-        .menu-penghuni {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        @media (max-width: 600px) {
-            .menu-penghuni {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-
     <div class="card">
 
         <h1>
@@ -24,41 +12,26 @@
 
         <p class="text-muted">
             Lihat informasi tagihan dan pembayaran
-            rumah kos melalui menu yang tersedia.
+            rumah kos melalui halaman dashboard ini.
         </p>
 
     </div>
 
-    <h2>Menu Utama</h2>
+    <div class="card" style="margin-top: 25px;">
 
-    <div class="menu-grid menu-penghuni">
+        <h2>Informasi Tagihan Bulan Ini</h2>
+
+        <p class="text-muted">
+            Lihat informasi tagihan rumah kos pada
+            periode bulan ini dan periksa rincian
+            biaya yang harus dibayarkan.
+        </p>
 
         <a
             href="{{ route('penghuni.tagihan.index') }}"
-            class="menu-card"
+            class="btn btn-primary"
         >
-
-            <h3>📄 Tagihan Saya</h3>
-
-            <p class="text-muted">
-                Lihat tagihan dan rincian biaya
-                pada setiap periode.
-            </p>
-
-        </a>
-
-        <a
-            href="{{ route('penghuni.riwayat') }}"
-            class="menu-card"
-        >
-
-            <h3>🕘 Riwayat Tagihan dan Pembayaran</h3>
-
-            <p class="text-muted">
-                Lihat riwayat tagihan dan pembayaran
-                yang telah dilakukan.
-            </p>
-
+            Lihat Tagihan Saya
         </a>
 
     </div>

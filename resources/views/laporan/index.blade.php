@@ -4,6 +4,58 @@
 
 @section('content')
 
+<style>
+    .laporan-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .laporan-heading h2 {
+        margin: 0;
+    }
+
+    .filter-periode {
+        display: flex;
+        align-items: center;
+    }
+
+    .filter-periode input[type="month"] {
+        width: 180px;
+        min-height: 40px;
+        padding: 7px 10px;
+        border: 1px solid #d5dce5;
+        border-radius: 7px;
+        background-color: #fff;
+        color: #344054;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .filter-periode input[type="month"]:focus {
+        outline: none;
+        border-color: #315b91;
+        box-shadow: 0 0 0 2px rgba(49, 91, 145, 0.12);
+    }
+
+    @media (max-width: 600px) {
+        .laporan-heading {
+            align-items: flex-start;
+        }
+
+        .filter-periode {
+            width: 100%;
+        }
+
+        .filter-periode input[type="month"] {
+            width: 100%;
+        }
+    }
+</style>
+
 <div class="card">
 
     <h1>Laporan Pembayaran dan Tunggakan</h1>
@@ -15,8 +67,6 @@
 
 </div>
 
-
-{{-- Ringkasan Tunggakan --}}
 <div class="card">
 
     <h2>Ringkasan Tunggakan</h2>
@@ -39,11 +89,36 @@
 
 </div>
 
-
-{{-- Data Tunggakan --}}
 <div class="card">
 
-    <h2>Data Tunggakan</h2>
+    <div class="laporan-heading">
+
+        <h2>Data Tunggakan</h2>
+
+        <form action="{{ route('laporan.index') }}"
+              method="GET"
+              class="filter-periode">
+
+            @if ($periodePembayaran)
+                <input
+                    type="hidden"
+                    name="pembayaran_periode"
+                    value="{{ $periodePembayaran }}"
+                >
+            @endif
+
+            <input
+                type="month"
+                name="tunggakan_periode"
+                value="{{ $periodeTunggakan ?? '' }}"
+                aria-label="Pilih bulan dan tahun data tunggakan"
+                title="Pilih bulan dan tahun data tunggakan"
+                onchange="this.form.submit()"
+            >
+
+        </form>
+
+    </div>
 
     <p class="text-muted">
         Daftar tagihan yang masih berstatus Belum Lunas
@@ -53,7 +128,8 @@
     @if ($tunggakan->isEmpty())
 
         <div class="alert-success">
-            Tidak ada tagihan yang belum lunas.
+            Tidak ada tagihan yang belum lunas
+            pada periode yang dipilih.
         </div>
 
     @else
@@ -132,11 +208,36 @@
 
 </div>
 
-
-{{-- Riwayat Pembayaran --}}
 <div class="card">
 
-    <h2>Riwayat Pembayaran</h2>
+    <div class="laporan-heading">
+
+        <h2>Riwayat Pembayaran</h2>
+
+        <form action="{{ route('laporan.index') }}"
+              method="GET"
+              class="filter-periode">
+
+            @if ($periodeTunggakan)
+                <input
+                    type="hidden"
+                    name="tunggakan_periode"
+                    value="{{ $periodeTunggakan }}"
+                >
+            @endif
+
+            <input
+                type="month"
+                name="pembayaran_periode"
+                value="{{ $periodePembayaran ?? '' }}"
+                aria-label="Pilih bulan dan tahun riwayat pembayaran"
+                title="Pilih bulan dan tahun riwayat pembayaran"
+                onchange="this.form.submit()"
+            >
+
+        </form>
+
+    </div>
 
     <p class="text-muted">
         Riwayat pembayaran yang telah diunggah oleh penghuni
@@ -146,7 +247,7 @@
     @if ($pembayaran->isEmpty())
 
         <p class="text-muted">
-            Belum ada data pembayaran.
+            Belum ada data pembayaran pada periode yang dipilih.
         </p>
 
     @else
@@ -180,9 +281,11 @@
 
                             <td>
                                 @if ($item->tagihan)
+
                                     {{ \Carbon\Carbon::parse($item->tagihan->periode)
                                         ->locale('id')
                                         ->translatedFormat('F Y') }}
+
                                 @else
                                     -
                                 @endif

@@ -4,6 +4,29 @@
 
 @section('content')
 
+<style>
+    .btn-kembali {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        margin-left: 8px;
+        color: #2563eb;
+        background-color: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .btn-kembali:hover {
+        color: #1d4ed8;
+        background-color: #dbeafe;
+        text-decoration: none;
+    }
+</style>
+
 <div class="card" style="max-width: 500px; margin: 40px auto;">
 
     <h1>Lupa Password</h1>
@@ -51,8 +74,8 @@
                 Kirim Link Reset Password
             </button>
 
-            <a href="{{ route('login') }}" class="btn-secondary">
-                Kembali ke Login
+            <a href="{{ route('login') }}" class="btn-kembali">
+                Kembali
             </a>
         </div>
     </form>

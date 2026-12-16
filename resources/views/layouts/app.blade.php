@@ -74,6 +74,7 @@
             align-items: center;
             gap: 12px;
             min-height: 40px;
+            min-width: 0;
         }
 
         .navbar-title {
@@ -116,6 +117,7 @@
             background: rgba(255, 255, 255, 0.14);
             border-radius: 20px;
             font-size: 14px;
+            white-space: nowrap;
         }
 
         .role-badge {
@@ -140,14 +142,14 @@
             width: 240px;
             flex-shrink: 0;
             padding: 24px 14px;
-            background: white;
-            border-right: 1px solid var(--border);
+            background: linear-gradient(180deg, #123B83, #1e40af);
+            border-right: 1px solid #1e40af;
             transition: 0.2s;
         }
 
         .sidebar-title {
             margin: 0 10px 14px;
-            color: var(--muted);
+            color: #bfdbfe;
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
@@ -162,27 +164,28 @@
         .sidebar-link {
             display: block;
             padding: 11px 13px;
-            color: #334155;
+            color: #ffffff;
             border-radius: 8px;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
+            transition: 0.2s;
         }
 
         .sidebar-link:hover {
-            background: var(--primary-soft);
-            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
         }
 
         .sidebar-link.active {
-            background: #dbeafe;
-            color: #1d4ed8;
+            background: #2878E5;
+            color: #ffffff;
         }
 
         .sidebar-logout {
             margin-top: 20px;
             padding-top: 20px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .sidebar-logout form {
@@ -574,20 +577,38 @@
         @media (max-width: 768px) {
 
             .navbar {
-                padding: 14px 16px;
+                padding: 10px 12px;
+                min-height: 68px;
             }
 
             .navbar-content {
-                gap: 10px;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .navbar-left {
+                flex: 1;
+                min-width: 0;
+                gap: 8px;
             }
 
             .navbar-title {
-                font-size: 17px;
-                line-height: 40px;
+                font-size: 16px;
+                line-height: 1.3;
+                white-space: normal;
             }
 
             .navbar-user {
-                padding: 7px 10px;
+                flex-shrink: 0;
+                gap: 6px;
+                padding: 6px 9px;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+            .role-badge {
+                padding: 3px 7px;
+                font-size: 10px;
             }
 
             .app-layout {
@@ -602,6 +623,7 @@
                 width: 240px;
                 z-index: 900;
                 overflow-y: auto;
+                background: linear-gradient(180deg, #123B83, #1e40af);
                 box-shadow: 5px 0 15px rgba(15, 23, 42, 0.12);
             }
 
@@ -659,21 +681,92 @@
 
         @media (max-width: 480px) {
 
+            .navbar {
+                padding: 10px 8px;
+            }
+
+            .navbar-content {
+                gap: 5px;
+            }
+
+            .navbar-left {
+                gap: 7px;
+            }
+
+            .menu-toggle {
+                width: 30px;
+                height: 30px;
+                flex: 0 0 30px;
+                font-size: 16px;
+            }
+
             .navbar-title {
-                font-size: 15px;
-                line-height: 40px;
+                max-width: 140px;
+                font-size: 14px;
+                line-height: 1.35;
+                white-space: normal;
+            }
+
+            .navbar-user {
+                flex-shrink: 0;
+                gap: 5px;
+                padding: 6px 7px;
+                font-size: 10px;
+                white-space: nowrap;
+            }
+
+            .role-badge {
+                padding: 3px 6px;
+                font-size: 9px;
             }
 
             .navbar-user span:first-child {
-                display: none;
+                display: inline-block;
             }
 
             .container {
                 padding: 0 10px;
+                margin: 15px auto;
             }
 
             .card {
                 padding: 15px;
+                margin-bottom: 14px;
+            }
+
+            h1 {
+                font-size: 19px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            h3 {
+                font-size: 14px;
+            }
+
+            p {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .menu-card {
+                min-height: auto;
+                padding: 16px;
+            }
+
+            .menu-card h3 {
+                font-size: 14px;
+            }
+
+            .menu-card p {
+                font-size: 12px;
             }
 
             .actions {
@@ -710,6 +803,8 @@
 <body>
 
     @php
+        $halamanUtama = request()->is('/');
+
         $halamanAuth = request()->routeIs(
             'login',
             'register',
@@ -717,60 +812,65 @@
             'password.reset'
         );
 
-        $gunakanLayoutDashboard = auth()->check() && !$halamanAuth;
+        $gunakanLayoutDashboard = auth()->check()
+            && !$halamanAuth
+            && !$halamanUtama;
     @endphp
 
     {{-- NAVBAR --}}
 
-    <nav class="navbar">
+    @if (!$halamanUtama)
 
-        <div class="navbar-content">
+        <nav class="navbar">
 
-            <div class="navbar-left">
+            <div class="navbar-content">
 
-                @if ($gunakanLayoutDashboard)
+                <div class="navbar-left">
 
-                    <button
-                        type="button"
-                        class="menu-toggle"
-                        onclick="toggleSidebar()"
-                        aria-label="Buka menu"
-                    >
-                        ☰
-                    </button>
+                    @if ($gunakanLayoutDashboard)
 
-                @endif
+                        <button
+                            type="button"
+                            class="menu-toggle"
+                            onclick="toggleSidebar()"
+                            aria-label="Buka menu"
+                        >
+                            ☰
+                        </button>
 
-                <h1 class="navbar-title">
-                    Sistem Informasi Rumah Kos
-                </h1>
+                    @endif
 
-            </div>
-
-            @if ($gunakanLayoutDashboard)
-
-                <div class="navbar-user">
-
-                    <span class="role-badge">
-                        {{ auth()->user()->role }}
-                    </span>
-
-                    <span>
-                        @if (auth()->user()->role === 'Pemilik Kos')
-                            {{ auth()->user()->nama_kos }}
-                        @else
-                            {{ auth()->user()->nama }}
-                        @endif
-                    </span>
+                    <h1 class="navbar-title">
+                        Sistem Informasi Rumah Kos
+                    </h1>
 
                 </div>
 
-            @endif
+                @if ($gunakanLayoutDashboard)
 
-        </div>
+                    <div class="navbar-user">
 
-    </nav>
+                        <span class="role-badge">
+                            {{ auth()->user()->role }}
+                        </span>
 
+                        <span>
+                            @if (auth()->user()->role === 'Pemilik Kos')
+                                {{ auth()->user()->nama_kos }}
+                            @else
+                                {{ auth()->user()->nama }}
+                            @endif
+                        </span>
+
+                    </div>
+
+                @endif
+
+            </div>
+
+        </nav>
+
+    @endif
 
     {{-- HALAMAN DASHBOARD --}}
 
@@ -849,13 +949,6 @@
                         </a>
 
                         <a
-                            href="{{ route('penghuni.tagihan.index') }}"
-                            class="sidebar-link {{ request()->routeIs('penghuni.tagihan.*') ? 'active' : '' }}"
-                        >
-                            Tagihan
-                        </a>
-
-                        <a
                             href="{{ route('penghuni.riwayat') }}"
                             class="sidebar-link {{ request()->routeIs('penghuni.riwayat') ? 'active' : '' }}"
                         >
@@ -889,7 +982,6 @@
 
             </aside>
 
-
             {{-- OVERLAY SIDEBAR --}}
 
             <div
@@ -897,7 +989,6 @@
                 id="sidebarOverlay"
                 onclick="closeSidebar()"
             ></div>
-
 
             {{-- KONTEN UTAMA --}}
 
@@ -943,7 +1034,7 @@
 
     @else
 
-        {{-- HALAMAN LOGIN DAN REGISTRASI --}}
+        {{-- HALAMAN UTAMA, LOGIN DAN REGISTRASI --}}
 
         <main class="container">
 
@@ -981,7 +1072,6 @@
 
     @endif
 
-
     {{-- JAVASCRIPT SIDEBAR --}}
 
     <script>
@@ -1006,7 +1096,6 @@
             }
         }
 
-
         function closeSidebar() {
 
             const sidebar = document.getElementById('sidebar');
@@ -1020,7 +1109,6 @@
             overlay.classList.remove('show');
 
         }
-
 
         window.addEventListener('resize', function () {
 
